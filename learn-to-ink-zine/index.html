@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Learn to Ink flash book</title>
-<meta name="claude:search" content="Interactive 16-page zine for the Learn to Ink 2027 Missouri tattoo apprenticeship in Kansas City. Try needle depth, pull a line, make stop-or-go calls, plan 300 hours, see the pay split, kit, tuition and licensing road, then book a studio tour.">
+<meta name="claude:search" content="Interactive 24-page flash book for the Learn to Ink 2027 Missouri tattoo apprenticeship in Kansas City. Covers licensing, safety, color, Procreate flash, AI and SEO, payments, hard clients, conventions and counterfeit ink. Try needle depth, pull a line, see the photographed kit and tuition, then book a studio tour.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -159,6 +159,36 @@ textarea{min-height:168px;line-height:1.45;resize:vertical;background:var(--soft
 @media (min-width:560px){.sheet,.tabs{grid-template-columns:repeat(3,1fr)}.tabs{grid-template-columns:repeat(4,1fr)}.tabs button{border-bottom:0}.two.w{grid-template-columns:1fr 1fr}.page{padding:48px 40px 34px}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}}
 @media (max-width:559px){.formrow{display:grid;gap:12px}.bar{padding:8px 14px;gap:12px}.bar .btn{padding:9px 14px}.nums{grid-template-columns:repeat(2,1fr);gap:16px 8px}.step{grid-template-columns:1fr;gap:2px}}
 
+.jump{margin-top:2px}
+figcaption{font-size:14px;line-height:1.3;font-weight:600;padding-top:6px}
+.photos{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.ph.wide{grid-column:span 2}
+.ph img{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line)}
+.tray{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.tray button{min-height:64px;padding:8px;border:2px solid var(--fg);background:none;font-weight:600;cursor:pointer;line-height:1.25;border-radius:2px}
+.tray button:hover{background:var(--soft)}
+.tray small{display:block;font-size:14px;font-weight:400}.tray small:empty{display:none}
+.tray [aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.tray .bad,.tray .bad:hover,.listing .bad,.listing .bad:hover{background:var(--ox);color:#fff;border-color:var(--ox)}
+.tray .ok,.tray .ok:hover,.listing .ok,.listing .ok:hover{background:var(--tiff);color:var(--ink)}
+.heal2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.heal2 svg{display:block;width:100%;height:auto;border:2px solid var(--fg)}
+.sw{display:grid;grid-template-columns:44px 1fr;align-items:center;font-weight:600}.sw div{display:flex;flex-wrap:wrap;gap:8px}
+.sw button{width:44px;height:44px;padding:0;border:2px solid var(--fg);border-radius:50%;cursor:pointer}
+.sw [aria-pressed=true]{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--fg)}
+.stages{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stages svg{max-width:none;background:var(--bone);border:2px solid var(--fg)}
+.fl.ln .o{stroke:#101112;stroke-width:4.2}
+.chat{display:grid;gap:10px;font-size:16px}.chat p{padding:12px 16px;line-height:1.45}
+.ask{justify-self:end;background:var(--tiff);color:var(--ink);font-weight:600}.ans{background:var(--soft);min-height:8.6em}
+.pay p{padding-left:0}
+.script{min-height:11.5em;display:grid;gap:8px;align-content:start}.line{font-size:19px;line-height:1.4;font-weight:600}
+.breath{display:grid;grid-template-columns:104px 1fr;gap:18px;align-items:center}.breath .btn{margin-top:8px}
+.ring{width:104px;height:104px;border:2px solid var(--fg);border-radius:50%;display:grid;place-items:center}.ring i{width:96px;height:96px;border-radius:50%;background:var(--fg);transform:scale(.4);transition:transform .6s ease-in-out}
+.listing{border:2px solid var(--fg)}
+.listing button{display:flex;width:100%;min-height:44px;align-items:center;gap:12px;padding:7px 12px;border:0;border-top:1px solid var(--line);background:none;text-align:left;cursor:pointer;line-height:1.25}
+.listing button:first-child{border-top:0}.listing button:hover{background:var(--soft)}.listing span{flex:none;width:104px;font-size:14px}
+.who div{display:grid;grid-template-columns:78px 1fr;gap:8px;padding:5px 0;border-top:1px solid var(--line);font-size:15px}.who dt{font-weight:700}.who dd{overflow-wrap:anywhere}
+@media (min-width:560px){.photos,.tray{grid-template-columns:repeat(4,1fr)}.ph.wide{grid-row:span 2;display:flex;flex-direction:column}.ph.wide img{flex:1;min-height:0;object-fit:contain}}
+
 /* open book */
 @media (min-width:1000px){
   body{min-height:100vh;display:flex;flex-direction:column}
@@ -175,7 +205,7 @@ textarea{min-height:168px;line-height:1.45;resize:vertical;background:var(--soft
   .turn{display:flex;align-items:center;gap:10px;margin:0 auto}.tally{margin:0}
   .turn select{width:auto;min-width:250px;border-color:var(--deskfg)}
   .turn .btn{min-width:88px}
-  .rows>*{padding:9px 0}.li li{padding:4px 0 4px 18px}.li li::before{top:11px}.fld input[type=range]{height:36px}.contact{display:flex;flex-wrap:wrap;gap:0 24px}.page{gap:12px}.two.w{gap:18px}.stamp i{width:50px;height:50px}.mods summary{min-height:44px;padding:4px 0}.mods p{padding-bottom:10px}.box{padding:14px 18px}#msg{min-height:178px}#kpan{min-height:5.6em!important}#readySay{min-height:5em!important}
+  .rows>*{padding:9px 0}.li li{padding:4px 0 4px 18px}.li li::before{top:11px}.fld input[type=range]{height:36px}.contact{display:flex;flex-wrap:wrap;gap:0 24px}.page{gap:12px}.two.w{gap:18px}.stamp i{width:50px;height:50px}.mods summary{min-height:44px;padding:4px 0}.mods p{padding-bottom:10px}.box{padding:14px 18px}#msg{min-height:178px}#readySay{min-height:4.6em!important}.jump{display:none}.heal2{width:400px}.stages svg{max-width:142px}.photos{gap:8px 10px}figcaption{padding-top:3px}.photos figcaption{font-size:14px;line-height:1.2;font-weight:500}.photos .ph:not(.wide) img{aspect-ratio:1/.88;object-fit:contain}.chk.tight label{min-height:44px;padding:6px 0}.who div{padding:3px 0}.script{min-height:8.5em}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -189,7 +219,7 @@ textarea{min-height:168px;line-height:1.45;resize:vertical;background:var(--soft
   <button class="btn" id="next" type="button">Next</button>
 </nav>
   <span class="tally" id="tally" role="status"></span>
-  <a class="btn" href="#p16" data-go="p16">Book a tour</a>
+  <a class="btn" href="#p24" data-go="p24">Book a tour</a>
 </header>
 
 <main class="book" id="book" aria-label="Learn to Ink flash book">
@@ -199,7 +229,8 @@ textarea{min-height:168px;line-height:1.45;resize:vertical;background:var(--soft
   <h1 class="wm" aria-label="Learn to Ink"><span class="st" aria-hidden="true">Learn<br>to Ink</span><span class="fi" aria-hidden="true">Learn<br>to Ink</span></h1>
   <div style="display:grid;gap:20px">
     <p class="lead">Try the trade before you apply. Set a needle, pull a line, and make the calls that get people hurt when they’re made wrong.</p>
-    <div class="row2"><a class="btn" href="#p2" data-go="p3">Open the book</a><a class="btn ghost" href="#p16" data-go="p16">Book a free tour</a></div>
+    <p style="max-width:32em"><b>State-licensed studio. State-licensed teacher.</b> Complete the program and the state’s requirements, and you’re eligible to apply for your Missouri tattooist license.</p>
+    <div class="row2"><a class="btn" href="#p2" data-go="p3">Open the book</a><a class="btn ghost" href="#p24" data-go="p24">Book a free tour</a></div>
   </div>
 </section>
 
@@ -207,12 +238,13 @@ textarea{min-height:168px;line-height:1.45;resize:vertical;background:var(--soft
   <h2>Your flash sheet</h2>
   <p class="lead" id="sheetSay">Six stencils, not inked yet. Finish a challenge and its piece gets lined and colored. Fill the sheet, then bring it to your tour.</p>
   <div class="sheet" id="sheet"></div>
+  <div class="fld jump"><label for="toc2" style="margin-bottom:6px">Jump to a page</label><select id="toc2"></select></div>
   <p class="pn"><span>2</span></p>
 </section>
 
 <section class="page bone" id="p3">
   <h2>The training is the job</h2>
-  <p class="lead">The old model had apprentices sweeping floors for years before anyone taught them anything. Here you study, practice, then prove it in a licensed studio.</p>
+  <p class="lead">Real tattoo shop experience, minus the verbal and mental abuse. The person teaching you has one job: show you how to do this well and do it safely.</p>
   <div class="rows">
     <div class="step"><b>Study</b><p>Ten online modules on your own schedule. Each has full lessons, a graded quiz and a module review.</p></div>
     <div class="step"><b>Practice</b><p>Every lesson has a workbook page: a knowledge check, an assignment and evidence. Technique starts on synthetic skin.</p></div>
@@ -228,7 +260,19 @@ textarea{min-height:168px;line-height:1.45;resize:vertical;background:var(--soft
   <p class="pn"><span>3</span></p>
 </section>
 
-<section class="page black" id="p4">
+<section class="page tiff" id="p4">
+  <h2>Yes, it counts toward your license</h2>
+  <p class="lead">You’re registered with the State of Missouri as an apprentice. You train under a state-licensed tattooist, in a state-licensed studio. Complete the program and the state’s requirements, and you’re eligible to apply for your Missouri tattooist license.</p>
+  <div class="two w">
+    <div><h3>What we do</h3><ul class="li"><li>File your supervisory affidavit within 10 business days of your start</li><li>Stay beside you for every entire procedure</li><li>Certify your hours and procedures on state forms</li></ul></div>
+    <div><h3>What you finish</h3><ul class="li"><li>At least 300 documented practical hours</li><li>At least 50 completed procedures</li><li>Bloodborne pathogens, first aid and CPR</li></ul></div>
+  </div>
+  <div class="box"><h3>White-glove license concierge</h3><p>Complimentary. We prepare your state application with you, check every form, date and signature, and submit the finished package. You sign in front of a notary and cover the $100 state fee.</p></div>
+  <p class="fine">Missouri’s Office of Tattooing, Body Piercing and Branding makes the final licensing decision. Source: 20 CSR 2267-2.010 and 2.020.</p>
+  <p class="pn"><span>4</span></p>
+</section>
+
+<section class="page black" id="p5">
   <h2>Find the depth</h2>
   <p>Ink has to land in the dermis. Too shallow and it sheds with the surface. Too deep and it spreads. Set the needle, then see how the line heals.</p>
   <svg class="scene" viewBox="0 0 560 262" role="img" aria-label="Cross-section of skin with a needle, and the healed line beside it">
@@ -252,10 +296,10 @@ textarea{min-height:168px;line-height:1.45;resize:vertical;background:var(--soft
   <p class="say" id="depSay" role="status">Skin has layers you can’t see from above. That’s why this takes months under supervision.</p>
   <div class="row2"><button class="btn" id="heal" type="button">Heal the line</button></div>
   <div data-stamp="dagger"></div>
-  <p class="pn"><span>4</span><span>A picture, not instruction. Skin varies by person and by body area.</span></p>
+  <p class="pn"><span>5</span><span>A picture, not instruction. Skin varies by person and by body area.</span></p>
 </section>
 
-<section class="page bone" id="p5">
+<section class="page bone" id="p6">
   <h2>Pull one clean line</h2>
   <p>Start at the dot and follow the stencil to the end in one pass. Slow hands pool the ink. Fast hands leave it thin.</p>
   <div class="pad" id="pad"><svg viewBox="0 0 560 250" aria-hidden="true"><path id="guide" d="M50 170C120 20 200 40 262 122S420 240 508 76" fill="none" stroke="#3F7FA6" stroke-width="2.4" stroke-dasharray="7 6"/><circle cx="50" cy="170" r="11" fill="#3F7FA6"/><circle cx="508" cy="76" r="9" fill="none" stroke="#3F7FA6" stroke-width="3"/></svg><canvas id="cv" aria-label="Practice skin. Draw along the dotted stencil line. If you can’t draw here, use the Show me button."></canvas></div>
@@ -263,27 +307,27 @@ textarea{min-height:168px;line-height:1.45;resize:vertical;background:var(--soft
   <p class="say" id="lineSay" role="status">Synthetic skin doesn’t bleed, flinch or sue. Every Learn to Ink apprentice starts on it.</p>
   <div class="row2"><button class="btn" id="fresh" type="button">Fresh skin</button><button class="btn ghost" id="demo" type="button">Show me</button></div>
   <div data-stamp="swallow"></div>
-  <p class="pn"><span>5</span></p>
-</section>
-
-<section class="page bone" id="p6">
-  <h2>Ten modules, in order</h2>
-  <p>Steps unlock as you finish them. Open one to see what it covers.</p>
-  <div class="mods" id="mods"></div>
-  <p class="fine">The online modules alone do not qualify you for a Missouri license. The supervised hours and procedures do that work.</p>
   <p class="pn"><span>6</span></p>
 </section>
 
-<section class="page tiff" id="p7">
+<section class="page bone" id="p7">
+  <h2>Ten modules, in order</h2>
+  <p>Steps unlock as you finish them. Open one to see what it covers.</p>
+  <div class="mods" id="mods"></div>
+  <p class="fine">The next pages show what you learn alongside them. The online modules alone do not qualify you for a Missouri license. The supervised hours and procedures do that work.</p>
+  <p class="pn"><span>7</span></p>
+</section>
+
+<section class="page tiff" id="p8">
   <h2>Three gates</h2>
   <p class="lead">A gate decides what you’re allowed to do next. Being cleared for one task never clears you for the one after it.</p>
   <div class="rows" id="gates"></div>
   <div class="box"><h3>The supervisor stays in the room</h3><p>Missouri requires your supervisor to be present for the entire procedure. If they step away, you stop and wait.</p></div>
   <p class="fine">Tattooing outside a licensed studio is unlicensed work, and it ends your place in the program.</p>
-  <p class="pn"><span>7</span></p>
+  <p class="pn"><span>8</span></p>
 </section>
 
-<section class="page black" id="p8">
+<section class="page black" id="p9">
   <h2>Tattoo or stop?</h2>
   <p>Five situations you’ll meet for real. You’re the apprentice. Make the call.</p>
   <div class="pips" id="pips" aria-hidden="true"></div>
@@ -292,10 +336,122 @@ textarea{min-height:168px;line-height:1.45;resize:vertical;background:var(--soft
   <p class="say" id="callSay" role="status" style="min-height:6em"></p>
   <div class="row2"><button class="btn" id="nextQ" type="button" hidden>Next situation</button></div>
   <div data-stamp="eye"></div>
-  <p class="pn"><span>8</span></p>
+  <p class="pn"><span>9</span></p>
 </section>
 
-<section class="page bone" id="p9">
+<section class="page bone" id="p10">
+  <h2>Follow the glove</h2>
+  <p>You’re mid-tattoo. Your gloved hand wipes blood off the client. Then you nudge the lamp, squeeze the wash bottle and pull a paper towel. Tap everything that’s now contaminated.</p>
+  <div class="tray" id="tray" role="group" aria-label="Your station"></div>
+  <div class="row2"><button class="btn" id="trail" type="button">Show the trail</button></div>
+  <p class="say" id="trailSay" role="status">Blood you can’t see still travels.</p>
+  <h3>You learn every inch of this</h3>
+  <ul class="li">
+    <li>Barriers, glove changes and hand washing, in order, every time</li>
+    <li>Needle handling, sharps disposal and station breakdown</li>
+    <li>What to do in the first minutes after a needlestick</li>
+  </ul>
+  <div class="box"><h3>Bloodborne pathogens certification</h3><p>Made for body art professionals. A $79 value, included in your tuition.</p></div>
+  <p class="pn"><span>10</span></p>
+</section>
+
+<section class="page bone" id="p11">
+  <h2>Color theory is real</h2>
+  <p>Ink heals under skin, so skin tints every color you put in it. Every skin tone tattoos beautifully when the artist plans for it. Pick a skin tone and an ink. Watch what comes back once it heals.</p>
+  <div class="heal2"><figure><svg viewBox="20 30 160 160" id="cFresh" role="img" aria-label="Fresh tattoo"></svg><figcaption>Fresh</figcaption></figure><figure><svg viewBox="20 30 160 160" id="cHeal" role="img" aria-label="Healed tattoo"></svg><figcaption>Healed</figcaption></figure></div>
+  <div class="sw"><span id="skL">Skin</span><div id="skins" role="group" aria-labelledby="skL"></div></div>
+  <div class="sw"><span id="inL">Ink</span><div id="inks" role="group" aria-labelledby="inL"></div></div>
+  <p class="say" id="colSay" role="status" style="min-height:4.6em"></p>
+  <p>You learn value before hue, warm against cool, mixing, and how to choose a palette that still reads years later on the client in front of you.</p>
+  <p class="fine">A simplified picture. Real healing varies by person, ink and technique.</p>
+  <p class="pn"><span>11</span></p>
+</section>
+
+<section class="page tiff" id="p12">
+  <h2>Leave with your own flash set</h2>
+  <p class="lead">First the fundamentals of Procreate. Then you design a set of tattoo flash that’s yours, in your style and on your brand.</p>
+  <div class="stages" id="stages"></div>
+  <div class="rows">
+    <div class="step"><b>Learn</b><p>Layers, brushes, line weight, symmetry, clean stencil exports.</p></div>
+    <div class="step"><b>Draw</b><p>A set that looks like one artist made it. You.</p></div>
+    <div class="step"><b>Use it</b><p>Print it, post it, hang it at your station, tattoo it.</p></div>
+  </div>
+  <div class="box"><h3>Bring an iPad and a Pencil</h3><p>They are not included in tuition or in your kit. Both are required to complete the apprenticeship, so budget for them before you enroll.</p></div>
+  <p class="pn"><span>12</span></p>
+</section>
+
+<section class="page black" id="p13">
+  <h2>Get recommended by AI</h2>
+  <p>Clients now ask ChatGPT, Gemini, Claude, Perplexity, Copilot and Grok who should tattoo them. You learn how those answers get built, plus the Google SEO underneath. Turn on the work and watch the answer change.</p>
+  <div class="chat"><p class="ask">Who does good fine-line tattoos near me?</p><p class="ans" id="aiAns" role="status"></p></div>
+  <div class="chk tight" id="aiSig"></div>
+  <p class="fine">An example, not a real answer. Nobody controls what an assistant says, and we don’t promise you a recommendation. You learn to give it something true to find.</p>
+  <p class="pn"><span>13</span></p>
+</section>
+
+<section class="page bone" id="p14">
+  <h2>The backend nobody warns you about</h2>
+  <p>You can be the best artist in the city and still have a processor sitting on your money. Open one before it happens to you.</p>
+  <div class="mods pay" id="pay"></div>
+  <h3>And booking that runs itself</h3>
+  <ul class="li">
+    <li>Current online booking systems, set up so a client can book in minutes</li>
+    <li>Deposits, reminders and a no-show policy you’ll actually enforce</li>
+    <li>Digital consent forms and records you can find later</li>
+  </ul>
+  <p class="pn"><span>14</span></p>
+</section>
+
+<section class="page tiff" id="p15">
+  <h2>When a client does that</h2>
+  <p>You know the one. Pick your boss fight, then borrow the line.</p>
+  <div class="tabs" role="tablist" aria-label="Difficult clients" id="ctabs"></div>
+  <div class="script" role="tabpanel" id="cpan" aria-live="polite"></div>
+  <div class="breath"><div class="ring"><i id="ring"></i></div><div><h3>Machine down. Breathe first.</h3><p id="brSay" role="status">In for four, out for six, four times. Under a minute, and nobody notices.</p><button class="btn" id="brBtn" type="button">Breathe with me</button></div></div>
+  <div class="box"><h3>Nobody here earns it by being humiliated</h3><p>You’ll learn to stay composed with hard clients. You won’t have to practice on your own teacher.</p></div>
+  <p class="pn"><span>15</span></p>
+</section>
+
+<section class="page black" id="p16">
+  <h2>Convention crash course</h2>
+  <div class="price"><p class="big">$5,000</p><p style="max-width:19em">or more is what Nick averaged at Villain Arts shows over a three-day weekend, working out of Kansas City.</p></div>
+  <p>There was a stretch when Nick did nothing but tattoo in a different city every weekend. You get what those weekends taught.</p>
+  <div class="rows">
+    <div class="step"><b>Pick</b><p>Which shows treat artists well and which ones just sell booths.</p></div>
+    <div class="step"><b>Price</b><p>Booth, travel, hotel and local permits, added up before you commit.</p></div>
+    <div class="step"><b>Pack</b><p>A full station that travels, sets up fast and passes inspection.</p></div>
+    <div class="step"><b>Work</b><p>Flash that sells on a show floor, and a way to rebook every client.</p></div>
+  </div>
+  <p><b>Go look at one.</b> Villain Arts lists its Kansas City show for May 28 to 30, 2027, at the Sheraton Crown Center.</p>
+  <p class="fine">The $5,000 is Nick’s own history, not a forecast of yours. Each state and city sets its own rules for working a show. Check show dates at villainarts.com.</p>
+  <p class="pn"><span>16</span></p>
+</section>
+
+<section class="page bone" id="p17">
+  <h2>Real or fake?</h2>
+  <p>Fake ink is a real business. Dynamic changed its seals and labels to fight copies, and Intenze sued more than 90 sellers in 2018. This listing just popped up at a great price. Tap what’s wrong with it.</p>
+  <div class="listing" id="listing"></div>
+  <p class="say" id="fakeSay" role="status">Five things should stop you.</p>
+  <p>Nick owned and ran a tattoo supply business before Amazon Prime. Sourcing manufacturers, quality control, product development: you learn to buy like someone who’s been on the other side of the counter.</p>
+  <h3>Ask the maker, not the seller</h3>
+  <dl class="who">
+    <div><dt>Dynamic</dt><dd>quality@dynamiccolor.com checks lot numbers</dd></div>
+    <div><dt>Eternal</dt><dd>eternaltattooink.com lists its distributors</dd></div>
+    <div><dt>Intenze</dt><dd>(201) 342-4446, intenzetattooink.com</dd></div>
+    <div><dt>TATSoul</dt><dd>888-TATSOUL, sales@tatsoul.com</dd></div>
+  </dl>
+  <p class="pn"><span>17</span></p>
+</section>
+
+<section class="page bone" id="p18">
+  <h2>What’s in your kit</h2>
+  <p>Thirty items, included in tuition and issued at orientation. The same class of gear you’ll use on clients.</p>
+  <div class="photos"><figure class="ph wide"><img src="img/prime-pen-full-set.jpg" width="1116" height="636" alt="Prime X Critical wireless pen full set: the machine, batteries, grips, RCA converter, charging dock, sample cartridges and USB cable in front of its box"><figcaption>Prime X Critical wireless pen, 4.2 mm, full set with two batteries and dock</figcaption></figure><figure class="ph"><img src="img/prime-plus-cartridges.jpg" width="480" height="480" alt="22 boxes of Prime+ cartridges"><figcaption>22 boxes of Prime+ cartridges</figcaption></figure><figure class="ph"><img src="img/prime-black.jpg" width="480" height="480" alt="Prime Black"><figcaption>Prime Black, 8 oz</figcaption></figure><figure class="ph"><img src="img/eternal-white.jpg" width="480" height="480" alt="Eternal White"><figcaption>Eternal White, 2 oz</figcaption></figure><figure class="ph"><img src="img/eternal-sample-set.jpg" width="480" height="480" alt="Eternal color set"><figcaption>Eternal color set, 12 × 1 oz</figcaption></figure><figure class="ph"><img src="img/eternal-gray-wash.jpg" width="480" height="480" alt="Eternal gray wash"><figcaption>Eternal gray wash, 5 × 1 oz</figcaption></figure><figure class="ph"><img src="img/stencil-stuff.jpg" width="480" height="480" alt="Stencil Stuff"><figcaption>Stencil Stuff, 8 oz</figcaption></figure><figure class="ph"><img src="img/derm-film.jpg" width="480" height="480" alt="Jet Black Derm Film"><figcaption>Jet Black Derm Film, 6 in × 8 yd</figcaption></figure><figure class="ph"><img src="img/green-glide.jpg" width="480" height="480" alt="Inkeeze Green Glide"><figcaption>Inkeeze Green Glide, 16 oz</figcaption></figure></div>
+  <p class="fine">Cartridges: round liners 3 to 18, round shaders 5 to 18, curved magnums 7 to 17, magnums 7 to 15. iPad and Pencil not included. Product photos from TATSoul and the makers; the size pictured may differ from yours. Equipment ownership follows your enrollment agreement.</p>
+  <p class="pn"><span>18</span></p>
+</section>
+
+<section class="page bone" id="p19">
   <h2>Who’s in the room</h2>
   <p class="lead">Nicholaus “Nick” Young teaches every studio session. No rotating instructors, and no video library standing in for a person.</p>
   <div class="rows">
@@ -311,28 +467,10 @@ textarea{min-height:168px;line-height:1.45;resize:vertical;background:var(--soft
     <li>Do I get signed records of my hours and procedures?</li>
     <li>Is the full price in writing before I pay?</li>
   </ul>
-  <p class="pn"><span>9</span></p>
+  <p class="pn"><span>19</span></p>
 </section>
 
-<section class="page bone" id="p10">
-  <h2>The road to your license</h2>
-  <p>Missouri licenses tattooists through the Office of Tattooing, Body Piercing and Branding. You train on the apprenticeship route.</p>
-  <div class="two w">
-    <div><h3>Your supervisor</h3><ul class="li"><li>Holds a current license in the same field</li><li>Files the supervisory affidavit within 10 business days of starting</li><li>Is present for the entire procedure</li></ul></div>
-    <div><h3>You</h3><ul class="li"><li>Bloodborne pathogens training</li><li>First aid and CPR</li><li>Notarized application and $100 state fee</li><li>Proof of apprenticeship on state forms</li></ul></div>
-  </div>
-  <h3>Four records you keep from day one</h3>
-  <div class="rows">
-    <div class="step"><b>Coursework</b><p>Lessons, quizzes and signed module reviews.</p></div>
-    <div class="step"><b>Hours</b><p>Every practical hour, dated. At least 300.</p></div>
-    <div class="step"><b>Procedures</b><p>Each completed tattoo. At least 50.</p></div>
-    <div class="step"><b>Credentials</b><p>Bloodborne pathogens, first aid and CPR, kept current.</p></div>
-  </div>
-  <p class="fine">Source: 20 CSR 2267-2.010 and 2.020. The state makes the licensing decision, and finishing the program does not guarantee it.</p>
-  <p class="pn"><span>10</span></p>
-</section>
-
-<section class="page tiff" id="p11">
+<section class="page tiff" id="p20">
   <h2>What’s your honest pace?</h2>
   <p>Eight real hours a week beats an ambitious plan you abandon in March.</p>
   <div class="fld"><label for="hrs">Practical hours a week <output id="hrsO"></output></label><input type="range" id="hrs" min="4" max="40" step="1" value="12"></div>
@@ -340,28 +478,12 @@ textarea{min-height:168px;line-height:1.45;resize:vertical;background:var(--soft
   <div><p class="big" id="wk"></p><p class="lead" id="wkSay" role="status"></p></div>
   <div class="tl" id="tl" aria-hidden="true"></div>
   <p class="fine">Progress reviews land on days 14, 30, 60 and 90, then monthly. Coursework runs alongside your practical hours. This is arithmetic, not a promised completion date: supervised procedures depend on readiness, clients and studio time.</p>
+  <p><b>Practice any hour.</b> Finish the online modules and you get a studio key with 24/7 access to practice on synthetic skin. Tattooing a person still waits for your gate and your supervisor.</p>
   <div data-stamp="watch"></div>
-  <p class="pn"><span>11</span></p>
+  <p class="pn"><span>20</span></p>
 </section>
 
-<section class="page bone" id="p12">
-  <h2>Your kit</h2>
-  <p>Thirty items, included in tuition and issued at orientation. These are working tools, the same class of gear you’ll use on clients.</p>
-  <svg class="scene" viewBox="0 0 560 190" role="img" aria-label="Drawing of a wireless pen machine with a needle cartridge" id="kitArt">
-    <rect width="560" height="190" fill="#DEDDD4"/>
-    <g data-k="0"><rect x="196" y="62" width="176" height="66" rx="10" class="kf"/><path d="M196 70L164 78V112L196 120Z" class="kf"/><path d="M214 62V128M226 62V128M238 62V128" class="ks"/><rect x="372" y="54" width="98" height="82" rx="12" class="kf"/><path d="M392 54V136" class="ks"/><rect x="412" y="82" width="34" height="26" rx="4" class="ks" fill="none"/></g>
-    <g data-k="1"><path d="M164 80L120 86V104L164 110Z" class="kf"/><path d="M120 90L96 94V96L120 100Z" class="kf"/></g>
-    <g data-k="2"><path d="M34 186V136Q34 130 40 130H76Q82 130 82 136V186Z" class="kf"/><path d="M46 130V116L56 98H60L70 116V130Z" class="kf"/><path d="M34 150H82" class="ks"/></g>
-    <g data-k="3"><rect x="492" y="96" width="44" height="90" rx="5" class="kf"/><rect x="502" y="80" width="24" height="16" class="kf"/><path d="M492 122H536M492 160H536" class="ks"/></g>
-  </svg>
-  <div class="tabs" role="tablist" aria-label="Kit contents" id="ktabs"></div>
-  <div role="tabpanel" id="kpan" style="min-height:8.5em" aria-live="polite"></div>
-  <div class="box"><h3>A studio key</h3><p>Finish the online modules and you get 24/7 access to practice on synthetic skin. Skin on a person still waits for your gate and your supervisor.</p></div>
-  <p class="fine">Equipment ownership and transfer follow your signed enrollment agreement.</p>
-  <p class="pn"><span>12</span></p>
-</section>
-
-<section class="page black" id="p13">
+<section class="page black" id="p21">
   <h2>Your cut</h2>
   <p>Supervised tattoos start at $100. You keep 60% of the fee and every dollar of the tip. Move the numbers.</p>
   <div class="fld"><label for="fee">Price of the tattoo <output id="feeO"></output></label><input type="range" id="fee" min="100" max="500" step="10" value="100"></div>
@@ -371,15 +493,15 @@ textarea{min-height:168px;line-height:1.45;resize:vertical;background:var(--soft
   <div><p class="big" id="take"></p><p class="say" id="takeSay" role="status"></p></div>
   <p class="fine">This is the split applied to numbers you picked. It is not an income forecast. Earnings aren’t guaranteed and depend on readiness, clients and studio time.</p>
   <div data-stamp="gem"></div>
-  <p class="pn"><span>13</span></p>
+  <p class="pn"><span>21</span></p>
 </section>
 
-<section class="page bone" id="p14">
+<section class="page bone" id="p22">
   <h2>Tuition</h2>
   <div class="price"><p class="big">$8,500</p><p style="max-width:15em">2027 tuition. Your payment schedule is set in your enrollment agreement.</p></div>
   <div class="two w">
-    <div><h3>Included</h3><ul class="li"><li>Ten modules with quizzes</li><li>The 2027 Workbook</li><li>Your 30-item kit</li><li>Bloodborne pathogens training</li><li>Supervised studio time</li></ul></div>
-    <div><h3>You cover</h3><ul class="li"><li>First aid and CPR, about $50</li><li>The $100 state application fee</li><li>At least 300 documented hours of your time</li></ul></div>
+    <div><h3>Included</h3><ul class="li"><li>Ten modules with quizzes</li><li>The 2027 Workbook</li><li>Your 30-item kit</li><li>Bloodborne pathogens certification, a $79 value</li><li>License concierge, complimentary</li><li>Supervised studio time</li></ul></div>
+    <div><h3>You cover</h3><ul class="li"><li>An iPad and Pencil, both required</li><li>First aid and CPR, about $50</li><li>The $100 state application fee</li><li>At least 300 documented hours of your time</li></ul></div>
   </div>
   <h3>How enrolling works</h3>
   <div class="rows">
@@ -388,20 +510,20 @@ textarea{min-height:168px;line-height:1.45;resize:vertical;background:var(--soft
     <div class="step"><b>Sign</b><p>Tuition, payments and equipment terms go in writing.</p></div>
     <div class="step"><b>Start</b><p>Orientation on the 1st of the month. First review at day 14.</p></div>
   </div>
-  <p class="pn"><span>14</span></p>
+  <p class="pn"><span>22</span></p>
 </section>
 
-<section class="page bone" id="p15">
+<section class="page bone" id="p23">
   <h2>Are you ready?</h2>
   <p>Check only what’s true today. An honest gap is a good thing to bring to a tour.</p>
   <div class="chk" id="chk"></div>
   <div><button class="btn" type="button" id="readyBtn">Read my answer</button></div>
   <div class="say" id="readySay" role="status" style="min-height:7.5em"></div>
   <div data-stamp="heart"></div>
-  <p class="pn"><span>15</span></p>
+  <p class="pn"><span>23</span></p>
 </section>
 
-<section class="page black" id="p16">
+<section class="page black" id="p24">
   <h2>Come see the studio</h2>
   <p>Tours are free and take 30 minutes. See the room and ask the hard questions. This message fills itself in from your answers.</p>
   <div class="formrow">
@@ -418,9 +540,8 @@ textarea{min-height:168px;line-height:1.45;resize:vertical;background:var(--soft
   </div>
   <p class="fine">New You Tattoo LLC, operating as Learn to Ink. 1024 W 103rd St, Kansas City, MO 64114. Completing the program does not guarantee licensure, employment or income.</p>
 </section>
-</main>
 
-<style>.kf{fill:#ECEBE4;stroke:#101112;stroke-width:3;stroke-linejoin:round;transition:fill .2s}.ks{stroke:#101112;stroke-width:2.5;fill:none}[data-k].on .kf{fill:#81D8D0}</style>
+</main>
 
 <script>
 {
@@ -442,7 +563,7 @@ const ART={
  heart:`<path class="r" d="M100 180C38 136 16 96 32 62C46 34 84 34 100 66C116 34 154 34 168 62C184 96 162 136 100 180Z"/><path class="b" d="M168 62C184 96 162 136 100 180C146 132 158 98 152 46C160 50 165 55 168 62Z"/><path class="t" d="M6 104L30 100V132L8 138L16 121ZM194 96L170 92V124L194 128L185 112Z"/><path d="M24 92Q100 112 176 84V116Q100 144 24 124Z" fill="#ECEBE4"/>
   <path class="o" d="M31 88C24 78 26 70 32 62C46 34 84 34 100 66C116 34 154 34 168 62C172 68 173 74 172 82M160 124C148 144 128 162 100 180C76 163 56 146 44 130M24 92Q100 112 176 84V116Q100 144 24 124ZM24 100L6 104L16 121L8 138L30 132L30 126M176 92L194 96L185 112L194 128L172 124L172 118M52 60Q60 50 72 54"/><text x="100" y="127">KC 2027</text>`
 };
-const PIECES=[['dagger','Find the depth','p4'],['swallow','Pull a line','p5'],['eye','Tattoo or stop','p8'],['watch','Set your pace','p11'],['gem','Work out your cut','p13'],['heart','Check you’re ready','p15']];
+const PIECES=[['dagger','Find the depth','p5'],['swallow','Pull a line','p6'],['eye','Tattoo or stop','p9'],['watch','Set your pace','p20'],['gem','Work out your cut','p21'],['heart','Check you’re ready','p23']];
 const NAMES={dagger:'The dagger',swallow:'The swallow',eye:'The eye',watch:'The watch',gem:'The cut stone',heart:'The heart'};
 const svg=k=>`<svg class="fl${S.inked[k]?' on':''}" data-fl="${k}" viewBox="0 0 200 200" aria-hidden="true">${ART[k]}</svg>`;
 
@@ -455,11 +576,17 @@ const CALLS=[
  ['You just passed Machine Ready. A walk-in wants a tiny star, and Nick is standing right there.',0,'Machine Ready covers practice skin only. People come after Cleared for Skin, even with your supervisor beside you.'],
  ['A friend offers their arm at your kitchen table. No money, just practice.',0,'Outside a licensed studio it’s unlicensed work, paid or not. It also ends your place in the program.'],
  ['You’re Cleared for Skin and registered with the state. The client has signed consent. Nick is at your station and staying.',1,'Cleared, registered, consented, supervised. Every box is checked, so this one counts toward your 50.']];
-const KIT=[['Machine','Prime X wireless pen','4.2mm fixed stroke, two 2,000 mAh batteries, charging dock and RCA converter.'],['Needles','22 boxes of Prime+ cartridges','Round liners 3 to 18, round shaders 5 to 18, curved magnums 7 to 17, magnums 7 to 15.'],['Ink','A full starting palette','Prime Black 8 oz, Eternal White 2 oz, a 12-bottle color sample set and five gray washes, 1 oz each.'],['Supplies','Prep, barrier and wash','Stencil Stuff 8 oz, black derm film (6 in by 8 yd) and Inkeeze Green Glide 16 oz.']];
-const READY=[['I can commit at least 8 hours every week','find 8 steady hours a week'],['I can get to W 103rd St in Kansas City during studio hours','sort out getting to the studio'],['I’m fine starting on synthetic skin, not people','talk about why synthetic skin comes first'],['I draw, or I’ll practice drawing every week','start a weekly drawing habit'],['I have a plan for tuition','talk through payments'],['I’d stop mid-tattoo if my supervisor left the room','reread the stop rule on page 8']];
+const TRAY=[['Lamp',1],['Phone in your bag',0],['Wash bottle',1],['Sealed cartridges',0],['Towel roll',1],['Your machine',1],['Capped ink on the shelf',0],['Client’s paperwork',0]];
+const SKINS=[['Fair','#F0D2BC'],['Light olive','#D9B08C'],['Tan','#B98056'],['Brown','#8A5636'],['Deep','#4E2F22']];
+const INKS=[['Black','#141416',[2, 2, 2, 2, 1]],['Red','#C4161C',[2, 2, 2, 1, 1]],['Orange','#EE6A1F',[2, 2, 1, 1, 1]],['Yellow','#F5D21F',[2, 1, 1, 0, 0]],['Green','#1E8A4C',[2, 2, 1, 1, 1]],['Blue','#1F55B5',[2, 2, 2, 1, 1]],['White','#FAFAF5',[0, 0, 0, 0, 0]]];
+const AI=[['Complete Google Business Profile','They’re open Tuesday through Saturday and take new clients.'],['Reviews that describe the work','Clients mention thin, even lines and a calm session.'],['A page for each style you do','Their site has a page of healed fine-line work.'],['Answers to real client questions','It also explains pricing, deposits and healing up front.'],['Same name, address and phone everywhere','The address and phone match on every listing I checked.']];
+const PAY=[['Frozen payouts','A processor can hold your balance during a review, sometimes for weeks. You learn what triggers one and why rent money never sits in one app.'],['Rolling reserves','Some accounts keep back a slice of every sale in case of disputes. You learn to find that clause before you sign up.'],['Chargebacks','A client can dispute a finished tattoo. Signed consent, a deposit policy and dated photos are how you answer.'],['Business-type restrictions','Terms can limit or shut off certain services after you’ve been approved. You learn to read them first and describe your business accurately.'],['A single point of failure','One processor means one switch between you and your income. You learn to set up a backup while things are calm.']];
+const BOSS=[['The haggler','Loves the design. Hates the price. Has a cousin who’d do it for forty bucks.','I get it, it’s real money. The price covers sterile setup and work I’ll stand behind. If the budget’s fixed, let’s find a design that fits it.'],['The jumper','Flinches, laughs, grabs their phone, moves again. Your line is at stake.','Quick break. Breathe with me, then I need you still for ten seconds at a time. I’ll count it out loud.'],['The expert','Saw a video. Would like to direct yours.','I want you to love this. Tell me the result you’re after, and let me handle how we get there.'],['The no-show','Third reschedule. Now angry about the deposit.','I held that time for you, so the deposit covers it. I’d still like to tattoo you. A new deposit gets you the next opening.']];
+const FAKE=[['Listing','Midnite Blakc Tatoo Ink',1,'Misspellings on a label are a classic tell. A real maker proofreads its own name.'],['Price','$6.99, was $38',1,'Nobody sells sterile pigment at 80% off. If the price makes no sense, neither does the ink.'],['Size','8 oz',0,'Eight ounces is a normal bottle for black.'],['Lot and expiry','Not listed',1,'No lot number means no way to trace it or check it against a recall.'],['Seal','Plain shrink wrap',1,'Know the real brand’s seal before you buy, because makers change them to fight copies.'],['Sold by','inkdealz_4471',1,'Buy from the maker or a distributor the maker names. A marketplace bin can mix real and fake.']];
+const READY=[['I can commit at least 8 hours every week','find 8 steady hours a week'],['I can get to W 103rd St in Kansas City during studio hours','sort out getting to the studio'],['I’m fine starting on synthetic skin, not people','talk about why synthetic skin comes first'],['I draw, or I’ll practice drawing every week','start a weekly drawing habit'],['I have an iPad and a Pencil, or a plan to get both','sort out an iPad and a Pencil'],['I have a plan for tuition','talk through payments'],['I’d stop mid-tattoo if my supervisor left the room','reread the stop rule on page 9']];
 
 /* ---------- state ---------- */
-const S={inked:{},at:0,dep:6,hrs:12,start:'',fee:100,tip:0,cnt:1,ready:[],told:false,nm:'',day:'Tuesday',pace:false,q:0,score:[]};
+const S={inked:{},at:0,dep:6,hrs:12,start:'',fee:100,tip:0,cnt:1,ready:[],told:false,nm:'',day:'Tuesday',pace:false,q:0,score:[],tray:[],trail:false,sk:3,ik:3,ai:AI.map(()=>false),boss:0,fake:[]};
 const KEY='lti-flash-book';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S.inked))}catch(e){}};
 
@@ -478,7 +605,9 @@ function earn(k){ if(S.inked[k])return; S.inked[k]=1; save(); paintFlash(); mess
 /* ---------- page turning ---------- */
 const pages=[...document.querySelectorAll('.page')], last=pages.length/2-1;
 pages.forEach((p,i)=>{p.classList.add(i%2?'R':'L');p.tabIndex=-1});
-const titles=['Cover and flash sheet','How it works, needle depth','Pull a line, ten modules','Three gates, tattoo or stop','Your teacher, your license','Your pace, your kit','Your cut, tuition','Ready check, book a tour'];
+const titles=['Cover, flash sheet','How it works, your license','Needle depth, pull a line','Ten modules, three gates','Tattoo or stop, contamination','Color theory, your flash set','AI and SEO, the backend','Hard clients, conventions','Real or fake, your kit','Your teacher, your pace','Your cut, tuition','Ready check, book a tour'];
+$('toc2').innerHTML=pages.map((p,i)=>i?`<option value="${p.id}"${i===1?' selected':''}>${i+1}. ${p.querySelector('h2').textContent}</option>`:'').join('');
+$('toc2').onchange=e=>go(e.target.value);
 $('toc').innerHTML=titles.map((t,i)=>`<option value="${i}">${t}</option>`).join('');
 let anims=[];
 function settle(){anims.forEach(a=>{try{a.cancel()}catch(e){}});anims=[];
@@ -594,27 +723,72 @@ function cut(){const{fee,tip,cnt}=S,mine=fee*.6*cnt,tp=fee*tip/100*cnt,st=fee*.4
   $('take').textContent=usd(mine+tp);$('takeSay').textContent=`to you from ${cnt===1?'one tattoo':cnt+' tattoos'} at ${usd(fee)}${tip?`, including ${usd(tp)} in tips`:''}. The studio’s share is ${usd(st)}.`}
 for(const k of['fee','tip','cnt']){$(k).oninput=e=>{S[k]=+e.target.value;cut()};$(k).onchange=()=>earn('gem')}
 
-/* ---------- kit ---------- */
-let kt=0;const ktabs=$('ktabs');
-ktabs.innerHTML=KIT.map((k,i)=>`<button type="button" role="tab" id="kt${i}" aria-controls="kpan">${k[0]}</button>`).join('');
-function kit(i,f){kt=(i+4)%4;[...ktabs.children].forEach((b,j)=>{b.setAttribute('aria-selected',j===kt);b.tabIndex=j===kt?0:-1});if(f)ktabs.children[kt].focus();
-  $('kpan').setAttribute('aria-labelledby','kt'+kt);$('kpan').innerHTML=`<h3 style="margin-bottom:4px">${KIT[kt][1]}</h3><p>${KIT[kt][2]}</p>`;document.querySelectorAll('[data-k].on,#kitArt [data-k]').forEach(g=>g.classList.toggle('on',+g.dataset.k===kt))}
-ktabs.onclick=e=>{const b=e.target.closest('button');if(b)kit([...ktabs.children].indexOf(b))};
-ktabs.onkeydown=e=>{if(e.key==='ArrowRight')kit(kt+1,1);if(e.key==='ArrowLeft')kit(kt-1,1)};
+/* ---------- glove trail ---------- */
+$('tray').innerHTML=TRAY.map((t,i)=>`<button type="button" aria-pressed="false" data-i="${i}">${t[0]}<small></small></button>`).join('');
+const trays=[...$('tray').children];
+function tray(){trays.forEach((b,i)=>{const on=S.tray.includes(i),bad=TRAY[i][1];b.setAttribute('aria-pressed',on);b.className=S.trail?(bad?'bad':on?'ok':''):'';
+    b.querySelector('small').textContent=S.trail?(bad?(on?'Contaminated':'Contaminated, missed'):on?'Still clean':'Clean'):''});
+  $('trail').textContent=S.trail?'Clean up and try again':'Show the trail';
+  if(!S.trail){$('trailSay').textContent='Blood you can’t see still travels.';return}
+  const miss=TRAY.filter((t,i)=>t[1]&&!S.tray.includes(i)).length;
+  $('trailSay').innerHTML=(miss?`<b>You missed ${miss}.</b> `:'<b>You found the whole trail.</b> ')+'One wipe reached four surfaces in about ten seconds. That’s why everything you touch gets a barrier, and gloves come off before you reach for anything clean.'}
+$('tray').onclick=e=>{const b=e.target.closest('button');if(!b||S.trail)return;const i=+b.dataset.i;S.tray=S.tray.includes(i)?S.tray.filter(x=>x!==i):[...S.tray,i];tray()};
+$('trail').onclick=()=>{S.trail=!S.trail;if(!S.trail)S.tray=[];tray()};
+
+/* ---------- color ---------- */
+const HEART='M100 180C38 136 16 96 32 62C46 34 84 34 100 66C116 34 154 34 168 62C184 96 162 136 100 180Z';
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),hex=a=>'#'+a.map(v=>Math.round(clamp(v,0,255)).toString(16).padStart(2,'0')).join('');
+const swatch=(id,arr,key)=>{$(id).innerHTML=arr.map((c,i)=>`<button type="button" data-i="${i}" aria-label="${c[0]}" title="${c[0]}" style="background:${c[1]}"></button>`).join('');
+  $(id).onclick=e=>{const b=e.target.closest('button');if(b){S[key]=+b.dataset.i;color()}}};
+swatch('skins',SKINS,'sk');swatch('inks',INKS,'ik');
+function color(){const sk=rgb(SKINS[S.sk][1]),ik=rgb(INKS[S.ik][1]);
+  [['skins','sk'],['inks','ik']].forEach(([a,k])=>[...$(a).children].forEach((b,i)=>b.setAttribute('aria-pressed',i===S[k])));
+  const fresh=ik.map((v,i)=>v*.93+sk[i]*.07),healed=ik.map((v,i)=>v*.5+(v*sk[i]/255)*.3+sk[i]*.2);
+  const pic=(c,w)=>`<rect x="20" y="30" width="160" height="160" fill="${hex(sk)}"/><path d="${HEART}" fill="${hex(c)}" stroke="#101112" stroke-width="${w}" transform="translate(12 16) scale(.88)"/>`;
+  $('cFresh').innerHTML=pic(fresh,4);$('cHeal').innerHTML=pic(healed,5);
+  const ink=INKS[S.ik],n=ink[0],k=SKINS[S.sk][0].toLowerCase(),v=ink[2][S.sk];
+  $('colSay').innerHTML=n==='White'?`<b>White on ${k} skin settles to a soft highlight.</b> Use it for sparkle beside black. Never build a design out of it.`:v>1?`<b>${n} on ${k} skin holds strong.</b> There’s plenty of contrast after the tint. Pack it solid and let it do the work.`:v?`<b>${n} on ${k} skin works when you design for it.</b> Go bigger and bolder, leave open skin between shapes, and test a small patch of color first.`:`<b>${n} on ${k} skin heals subtle.</b> Pick a richer shade or use it as an accent beside black. Your client should hear that before you start.`}
+
+/* ---------- AI answer ---------- */
+$('aiSig').innerHTML=AI.map((a,i)=>`<label><input type="checkbox" id="ai${i}">${a[0]}</label>`).join('');
+$('aiSig').onchange=()=>{S.ai=AI.map((_,i)=>$('ai'+i).checked);ai()};
+function ai(){const on=AI.filter((_,i)=>S.ai[i]);$('aiAns').textContent=!on.length?'I found a few studios nearby. I also saw a page for an artist called Your Name, but there wasn’t enough there to say what they do or whether they’re open.':(on.length>2?'I’d look at Your Name Tattoo. ':'Your Name Tattoo might fit. ')+on.map(a=>a[1]).join(' ')}
+
+/* ---------- processors ---------- */
+$('pay').innerHTML=PAY.map((m,i)=>`<details name="pay"${i?'':' open'}><summary>${m[0]}</summary><p>${m[1]}</p></details>`).join('');
+
+/* ---------- clients ---------- */
+const ctabs=$('ctabs');
+ctabs.innerHTML=BOSS.map((k,i)=>`<button type="button" role="tab" id="ct${i}" aria-controls="cpan">${k[0]}</button>`).join('');
+function boss(i,f){S.boss=(i+4)%4;[...ctabs.children].forEach((b,j)=>{b.setAttribute('aria-selected',j===S.boss);b.tabIndex=j===S.boss?0:-1});if(f)ctabs.children[S.boss].focus();
+  $('cpan').setAttribute('aria-labelledby','ct'+S.boss);$('cpan').innerHTML=`<p>${BOSS[S.boss][1]}</p><p class="line">“${BOSS[S.boss][2]}”</p>`}
+ctabs.onclick=e=>{const b=e.target.closest('button');if(b)boss([...ctabs.children].indexOf(b))};
+ctabs.onkeydown=e=>{if(e.key==='ArrowRight')boss(S.boss+1,1);if(e.key==='ArrowLeft')boss(S.boss-1,1)};
+let brT=0;const ring=$('ring'),brEnd=t=>{clearTimeout(brT);brT=0;ring.style.transitionDuration='.6s';ring.style.transform='';$('brBtn').textContent='Breathe with me';$('brSay').textContent=t};
+$('brBtn').onclick=()=>{if(brT){brEnd('Stopped. It’s here when you need it.');return}$('brBtn').textContent='Stop';let n=0;
+  const f=()=>{if(n>=8){brEnd('That’s it. Now pick up the conversation, then the machine.');return}const inn=n%2===0,sec=inn?4:6;$('brSay').textContent=(inn?'In, slowly.':'Out, slower.')+` Breath ${(n>>1)+1} of 4.`;ring.style.transitionDuration=sec+'s';ring.style.transform=inn?'scale(1)':'';n++;brT=setTimeout(f,sec*1000)};f()};
+
+/* ---------- real or fake ---------- */
+$('listing').innerHTML=FAKE.map((f,i)=>`<button type="button" data-i="${i}" aria-pressed="false"><span>${f[0]}</span><b>${f[1]}</b></button>`).join('');
+const rowsF=[...$('listing').children];
+function fake(last){rowsF.forEach((b,i)=>{const on=S.fake.includes(i);b.setAttribute('aria-pressed',on);b.className=on?(FAKE[i][2]?'bad':'ok'):''});
+  const n=S.fake.filter(i=>FAKE[i][2]).length;if(last==null){if(n)$('fakeSay').textContent=`${n} of 5 found.`;return}
+  $('fakeSay').innerHTML=`<b>${FAKE[last][2]?`${n} of 5.`:'That one’s fine.'}</b> ${FAKE[last][3]}${n===5&&FAKE[last][2]?' That’s all five. Walk away.':''}`}
+$('listing').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;if(!S.fake.includes(i))S.fake=[...S.fake,i];fake(i)};
 
 /* ---------- ready + message ---------- */
 $('chk').innerHTML=READY.map((r,i)=>`<label><input type="checkbox" id="r${i}">${r[0]}</label>`).join('');
 $('chk').onchange=()=>{S.ready=READY.map((_,i)=>$('r'+i).checked);if(S.told)tell();message()};
 const gaps=()=>READY.filter((_,i)=>!S.ready[i]).map(r=>r[1]);
 const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
-function tell(){const g=gaps(),n=6-g.length;
-  $('readySay').innerHTML=n===6?'<b>Book the tour.</b> Nothing on this list is in your way. Come see the studio and bring your questions about the enrollment agreement.':n>=4?`<b>Close. Tour now, enroll once it’s settled.</b> Before you sign, ${list(g)}.`:n>=1?`<b>Tour first, no rush.</b> You have real things to work out: ${list(g)}. A tour costs nothing and settles some of them.`:'<b>Not yet, and that’s useful to know.</b> Pick one line above and make it true this month. Then come see the studio.'}
+function tell(){const g=gaps(),n=READY.length-g.length;
+  $('readySay').innerHTML=n===READY.length?'<b>Book the tour.</b> Nothing on this list is in your way. Come see the studio and bring your questions about the enrollment agreement.':n>=5?`<b>Close. Tour now, enroll once it’s settled.</b> Before you sign, ${list(g)}.`:n>=1?`<b>Tour first, no rush.</b> You have real things to work out: ${list(g)}. A tour costs nothing and settles some of them.`:'<b>Not yet, and that’s useful to know.</b> Pick one line above and make it true this month. Then come see the studio.'}
 $('readyBtn').onclick=()=>{S.told=true;S.ready=READY.map((_,i)=>$('r'+i).checked);tell();message();earn('heart')};
 function message(){const{w,s}=plan(),g=gaps(),n=PIECES.filter(p=>S.inked[p[0]]).length;
   const L=[`Hi Nick, ${S.nm?`this is ${S.nm}. `:''}I’d like to book a free 30-minute studio tour. ${S.day} works best for me.`];
   if(S.pace)L.push(`I’m looking at starting ${long(s)} with about ${S.hrs} hours a week, which puts 300 hours at around ${w} weeks.`);
   if(S.told&&g.length)L.push(`Before I enroll I want to ${list(g)}.`);
-  if(S.told&&!g.length)L.push('I went through the ready check and I’m clear on all six.');
+  if(S.told&&!g.length)L.push('I went through the ready check and I’m clear on all seven.');
   if(n)L.push(n===6?'I inked the full flash sheet.':`I’ve inked ${n} of the 6 flash pieces so far.`);
   $('msg').value=L.join('\n\n');$('mail').href='mailto:youngman629@gmail.com?subject='+encodeURIComponent('Studio tour')+'&body='+encodeURIComponent($('msg').value)}
 $('nm').oninput=e=>{S.nm=e.target.value.trim();message()};$('day').onchange=e=>{S.day=e.target.value;message()};
@@ -623,6 +797,7 @@ $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('msg').val
 /* ---------- boot ---------- */
 $('mods').innerHTML=MODS.map((m,i)=>`<details name="mod"${i?'':' open'}><summary><i>${i+1}</i>${m[0].replace('&','&amp;')}</summary><p>${m[1]}</p></details>`).join('');
 $('gates').innerHTML=GATES.map((g,i)=>`<div class="gate"><svg viewBox="0 0 54 62" aria-hidden="true"><path d="M4 60V27A23 23 0 0 1 50 27V60Z" fill="${i===0?'none':i===1?'#4C9E97':'#101112'}" stroke="#101112" stroke-width="3"/><path d="M27 5V60M4 38H50" stroke="${i===2?'#9BE0DA':'#101112'}" stroke-width="2.5"/></svg><div><h3 style="font:700 27px/1 var(--disp);margin-bottom:4px">${g[0]}</h3><p>${g[1]}</p></div></div>`).join('');
+$('stages').innerHTML=['Sketch','Line','Color'].map((t,i)=>`<figure><svg class="fl${i===2?' on':i===1?' ln':''}" viewBox="0 0 200 200" aria-hidden="true">${ART.swallow}</svg><figcaption>${t}</figcaption></figure>`).join('');
 function start(d){
   try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');PIECES.forEach(p=>{if(s&&s[p[0]])S.inked[p[0]]=1})}catch(e){}
   if(d&&typeof d==='object')for(const k in S)if(k in d&&typeof d[k]===typeof S[k])S[k]=d[k];
@@ -630,7 +805,7 @@ function start(d){
   $('sheet').innerHTML=PIECES.map(p=>`<button type="button" data-k="${p[0]}" data-go="${p[2]}">${svg(p[0])}<b>${p[1]}</b><small></small></button>`).join('');
   document.querySelectorAll('[data-stamp]').forEach(e=>e.innerHTML=`<i>${svg(e.dataset.stamp)}</i><span></span>`);
   S.ready.forEach((v,i)=>{if($('r'+i))$('r'+i).checked=!!v});$('nm').value=S.nm;$('day').value=S.day;if(S.start)$('start').value=S.start;
-  settle();depth();sizePad();showQ();pace();cut();kit(0);if(S.told)tell();paintFlash();message();
+  settle();depth();sizePad();showQ();pace();cut();tray();color();S.ai.forEach((v,i)=>{if($('ai'+i))$('ai'+i).checked=!!v});ai();boss(S.boss);fake();if(S.told)tell();paintFlash();message();
 }
 new ResizeObserver(sizePad).observe($('pad'));
 const hot=window.claude&&window.claude.hot;
