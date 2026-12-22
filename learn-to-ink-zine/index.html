@@ -56,8 +56,9 @@ a{color:inherit}
 .say b{font-weight:700}
 
 /* cover */
-.cover{justify-content:space-between;min-height:min(86vh,720px)}
-.wm{font:800 clamp(92px,27vw,168px)/.76 var(--disp);position:relative;margin:6px 0 0 -4px}
+.cover{gap:16px}.cover>.fine,.cover>.wm{position:relative}
+.shot{position:relative;margin:-44px -24px -34px}.shot img{display:block;width:100%;aspect-ratio:1/.94;object-fit:cover;object-position:50% 60%;max-height:470px}.shot::after{content:"";position:absolute;inset:72% 0 -1px;background:linear-gradient(transparent,var(--bg))}
+.wm{white-space:nowrap;font:800 clamp(52px,17.4vw,132px)/.76 var(--disp);position:relative;margin:6px 0 0 -4px}
 .wm span{display:block}
 .wm .st{color:transparent;-webkit-text-stroke:1.5px var(--tiff)}
 .wm .fi{position:absolute;inset:0 -12px -30px 0;animation:pull 2.6s .3s cubic-bezier(.5,0,.3,1) both}
@@ -156,7 +157,7 @@ textarea{min-height:168px;line-height:1.45;resize:vertical;background:var(--soft
 .contact{display:grid;gap:4px}
 .contact a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:4px;overflow-wrap:anywhere}
 
-@media (min-width:560px){.sheet,.tabs{grid-template-columns:repeat(3,1fr)}.tabs{grid-template-columns:repeat(4,1fr)}.tabs button{border-bottom:0}.two.w{grid-template-columns:1fr 1fr}.page{padding:48px 40px 34px}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}}
+@media (min-width:560px){.sheet,.tabs{grid-template-columns:repeat(3,1fr)}.tabs{grid-template-columns:repeat(4,1fr)}.tabs button{border-bottom:0}.two.w{grid-template-columns:1fr 1fr}.page{padding:48px 40px 34px}.shot{margin:-48px -40px -34px}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}}
 @media (max-width:559px){.formrow{display:grid;gap:12px}.bar{padding:8px 14px;gap:12px}.bar .btn{padding:9px 14px}.nums{grid-template-columns:repeat(2,1fr);gap:16px 8px}.step{grid-template-columns:1fr;gap:2px}}
 
 .jump{margin-top:2px}
@@ -201,7 +202,7 @@ figcaption{font-size:14px;line-height:1.3;font-weight:600;padding-top:6px}
   .page.L::after{right:0;background:linear-gradient(to left,rgba(0,0,0,.2),transparent)}
   .page.R::after{left:0;background:linear-gradient(to right,rgba(0,0,0,.14),transparent)}
   .page h2{font-size:46px}
-  .page.cover{min-height:700px;padding-bottom:40px;justify-content:flex-start;gap:64px}.wm{font-size:clamp(140px,14vw,184px)}
+  .page.cover{min-height:700px;padding-bottom:28px;gap:12px}.wm{font-size:clamp(88px,8.4vw,112px)}.cover .shot{margin:-30px -44px -30px}.cover .shot img{aspect-ratio:auto;height:388px;object-position:50% 66%}.who.math div{padding:2px 0}
   .turn{display:flex;align-items:center;gap:10px;margin:0 auto}.tally{margin:0}
   .turn select{width:auto;min-width:250px;border-color:var(--deskfg)}
   .turn .btn{min-width:88px}
@@ -225,10 +226,11 @@ figcaption{font-size:14px;line-height:1.3;font-weight:600;padding-top:6px}
 <main class="book" id="book" aria-label="Learn to Ink flash book">
 
 <section class="page black cover" id="p1">
+  <div class="shot"><img src="img/cover.jpg" alt="A tattoo artist in gloves, glasses and an apron, smiling while lining a tattoo on a client’s arm"></div>
   <p class="fine">2027 Missouri tattoo apprenticeship. Kansas City.</p>
-  <h1 class="wm" aria-label="Learn to Ink"><span class="st" aria-hidden="true">Learn<br>to Ink</span><span class="fi" aria-hidden="true">Learn<br>to Ink</span></h1>
+  <h1 class="wm" aria-label="Learn to Ink"><span class="st" aria-hidden="true">Learn to Ink</span><span class="fi" aria-hidden="true">Learn to Ink</span></h1>
   <div style="display:grid;gap:20px">
-    <p class="lead">Try the trade before you apply. Set a needle, pull a line, and make the calls that get people hurt when they’re made wrong.</p>
+    <p class="lead">Try the trade before you apply. Set a needle, pull a line and make the hard calls.</p>
     <p style="max-width:32em"><b>State-licensed studio. State-licensed teacher.</b> Complete the program and the state’s requirements, and you’re eligible to apply for your Missouri tattooist license.</p>
     <div class="row2"><a class="btn" href="#p2" data-go="p3">Open the book</a><a class="btn ghost" href="#p24" data-go="p24">Book a free tour</a></div>
   </div>
@@ -351,7 +353,7 @@ figcaption{font-size:14px;line-height:1.3;font-weight:600;padding-top:6px}
     <li>Needle handling, sharps disposal and station breakdown</li>
     <li>What to do in the first minutes after a needlestick</li>
   </ul>
-  <div class="box"><h3>Bloodborne pathogens certification</h3><p>Made for body art professionals. A $79 value, included in your tuition.</p></div>
+  <div class="box"><h3>Bloodborne pathogens certification</h3><p>Made for body art professionals. It sells for $79 on its own. Included with your apprenticeship.</p></div>
   <p class="pn"><span>10</span></p>
 </section>
 
@@ -414,16 +416,16 @@ figcaption{font-size:14px;line-height:1.3;font-weight:600;padding-top:6px}
 
 <section class="page black" id="p16">
   <h2>Convention crash course</h2>
-  <div class="price"><p class="big">$5,000</p><p style="max-width:19em">or more is what Nick averaged at Villain Arts shows over a three-day weekend, working out of Kansas City.</p></div>
-  <p>There was a stretch when Nick did nothing but tattoo in a different city every weekend. You get what those weekends taught.</p>
+  <div class="price"><p class="big">$5,000</p><p style="max-width:19em">or more is what Nick averaged at Villain Arts shows over a three-day weekend, before expenses.</p></div>
+  <p>There was a stretch when Nick, based in Kansas City, tattooed in a different city every weekend. You get what those weekends taught, including the real math.</p>
+  <dl class="who math"><div><dt>Booth</dt><dd>$700 to $800</dd></div><div><dt>Flight</dt><dd>about $500 round trip</dd></div><div><dt>Hotel</dt><dd>about $500 for three nights</dd></div><div><dt>Left over</dt><dd><b>about $3,200</b> before food, supplies and taxes</dd></div></dl>
   <div class="rows">
     <div class="step"><b>Pick</b><p>Which shows treat artists well and which ones just sell booths.</p></div>
-    <div class="step"><b>Price</b><p>Booth, travel, hotel and local permits, added up before you commit.</p></div>
     <div class="step"><b>Pack</b><p>A full station that travels, sets up fast and passes inspection.</p></div>
     <div class="step"><b>Work</b><p>Flash that sells on a show floor, and a way to rebook every client.</p></div>
   </div>
   <p><b>Go look at one.</b> Villain Arts lists its Kansas City show for May 28 to 30, 2027, at the Sheraton Crown Center.</p>
-  <p class="fine">The $5,000 is Nick’s own history, not a forecast of yours. Each state and city sets its own rules for working a show. Check show dates at villainarts.com.</p>
+  <p class="fine">These are Nick’s own numbers, not a forecast of yours. Each state and city sets its own rules for working a show. Check show dates at villainarts.com.</p>
   <p class="pn"><span>16</span></p>
 </section>
 
@@ -432,7 +434,7 @@ figcaption{font-size:14px;line-height:1.3;font-weight:600;padding-top:6px}
   <p>Fake ink is a real business. Dynamic changed its seals and labels to fight copies, and Intenze sued more than 90 sellers in 2018. This listing just popped up at a great price. Tap what’s wrong with it.</p>
   <div class="listing" id="listing"></div>
   <p class="say" id="fakeSay" role="status">Five things should stop you.</p>
-  <p>Nick owned and ran a tattoo supply business before Amazon Prime. Sourcing manufacturers, quality control, product development: you learn to buy like someone who’s been on the other side of the counter.</p>
+  <p>In 2014 Nick owned Kansas City Tattoo Supply at 7527 Troost, selling needles, disposable tubes, ink and machines to the general public. As far as Nick knew, nobody else in the metro did. The old heads hated it. People deserve safe, clean supplies, so you learn sourcing and quality control too.</p>
   <h3>Ask the maker, not the seller</h3>
   <dl class="who">
     <div><dt>Dynamic</dt><dd>quality@dynamiccolor.com checks lot numbers</dd></div>
@@ -458,7 +460,7 @@ figcaption{font-size:14px;line-height:1.3;font-weight:600;padding-top:6px}
     <div class="step"><b>Tattooing</b><p>Since 2010, licensed in Missouri since 2014.</p></div>
     <div class="step"><b>License</b><p>Missouri practitioner 2014042818. Studio establishment 2025044808. Look both up with the state before you pay anyone, us included.</p></div>
     <div class="step"><b>Reputation</b><p>4.9 across 28 Google reviews for New You Tattoo, and 5.0 across 3 for Learn to Ink, as of December 2026.</p></div>
-    <div class="step"><b>Studio</b><p>Inside KC Looks Salon &amp; Spa, 1024 W 103rd St. Tuesday to Saturday, 2 to 10 p.m.</p></div>
+    <div class="step"><b>Studio</b><p>Inside KC Looks Salon &amp; Spa, 1024 W 103rd St. Winter hours: Tuesday to Sunday, noon to 8 p.m.</p></div>
   </div>
   <h3>Ask any apprenticeship these four questions</h3>
   <ul class="li">
@@ -478,36 +480,36 @@ figcaption{font-size:14px;line-height:1.3;font-weight:600;padding-top:6px}
   <div><p class="big" id="wk"></p><p class="lead" id="wkSay" role="status"></p></div>
   <div class="tl" id="tl" aria-hidden="true"></div>
   <p class="fine">Progress reviews land on days 14, 30, 60 and 90, then monthly. Coursework runs alongside your practical hours. This is arithmetic, not a promised completion date: supervised procedures depend on readiness, clients and studio time.</p>
-  <p><b>Practice any hour.</b> Finish the online modules and you get a studio key with 24/7 access to practice on synthetic skin. Tattooing a person still waits for your gate and your supervisor.</p>
+  <p><b>Practice any hour.</b> Finish the online modules and you get your own door code, with 24/7 access to practice on synthetic skin. Codes are never reused, so the studio always knows who was in last. Tattooing a person still waits for your gate and your supervisor.</p>
   <div data-stamp="watch"></div>
   <p class="pn"><span>20</span></p>
 </section>
 
 <section class="page black" id="p21">
   <h2>Your cut</h2>
-  <p>Supervised tattoos start at $100. You keep 60% of the fee and every dollar of the tip. Move the numbers.</p>
+  <p>You keep 60% of the fee and every dollar of the tip. All 50 supervised procedures are charged at our $100 minimum or more, so finishing them earns you at least $3,000 before taxes. Move the numbers.</p>
   <div class="fld"><label for="fee">Price of the tattoo <output id="feeO"></output></label><input type="range" id="fee" min="100" max="500" step="10" value="100"></div>
   <div class="fld"><label for="tip">Tip <output id="tipO"></output></label><input type="range" id="tip" min="0" max="30" step="5" value="0"></div>
-  <div class="fld"><label for="cnt">Tattoos at that price <output id="cntO"></output></label><input type="range" id="cnt" min="1" max="50" value="1"></div>
+  <div class="fld"><label for="cnt">Tattoos at that price <output id="cntO"></output></label><input type="range" id="cnt" min="1" max="50" value="50"></div>
   <div class="split" id="split"><div class="me" id="sMe"></div><div class="tp" id="sTp"></div><div class="st" id="sSt"></div></div>
   <div><p class="big" id="take"></p><p class="say" id="takeSay" role="status"></p></div>
-  <p class="fine">This is the split applied to numbers you picked. It is not an income forecast. Earnings aren’t guaranteed and depend on readiness, clients and studio time.</p>
+  <p class="fine">This is the split applied to numbers you picked. It is not an income forecast. Reaching 50 depends on your readiness, clients and studio time.</p>
   <div data-stamp="gem"></div>
   <p class="pn"><span>21</span></p>
 </section>
 
 <section class="page bone" id="p22">
   <h2>Tuition</h2>
-  <div class="price"><p class="big">$8,500</p><p style="max-width:15em">2027 tuition. Your payment schedule is set in your enrollment agreement.</p></div>
+  <div class="price"><p class="big">$8,500</p><p style="max-width:15em">2027 tuition. Your share of your 50 supervised procedures is at least $3,000, plus tips.</p></div>
   <div class="two w">
     <div><h3>Included</h3><ul class="li"><li>Ten modules with quizzes</li><li>The 2027 Workbook</li><li>Your 30-item kit</li><li>Bloodborne pathogens certification, a $79 value</li><li>License concierge, complimentary</li><li>Supervised studio time</li></ul></div>
-    <div><h3>You cover</h3><ul class="li"><li>An iPad and Pencil, both required</li><li>First aid and CPR, about $50</li><li>The $100 state application fee</li><li>At least 300 documented hours of your time</li></ul></div>
+    <div><h3>You cover</h3><ul class="li"><li>An iPad and Pencil, both required</li><li>First aid and CPR, $50 to $100</li><li>The $100 state application fee</li><li>At least 300 documented hours of your time</li></ul></div>
   </div>
   <h3>How enrolling works</h3>
   <div class="rows">
     <div class="step"><b>Apply</b><p>Send your application through learntoink.com.</p></div>
     <div class="step"><b>Talk</b><p>Nick reviews it and walks you through the program.</p></div>
-    <div class="step"><b>Sign</b><p>Tuition, payments and equipment terms go in writing.</p></div>
+    <div class="step"><b>Sign</b><p>Tuition, payment schedule and equipment terms go in writing.</p></div>
     <div class="step"><b>Start</b><p>Orientation on the 1st of the month. First review at day 14.</p></div>
   </div>
   <p class="pn"><span>22</span></p>
@@ -528,7 +530,7 @@ figcaption{font-size:14px;line-height:1.3;font-weight:600;padding-top:6px}
   <p>Tours are free and take 30 minutes. See the room and ask the hard questions. This message fills itself in from your answers.</p>
   <div class="formrow">
     <div class="fld"><label for="nm" style="margin-bottom:6px">Your name</label><input type="text" id="nm" autocomplete="name"></div>
-    <div class="fld"><label for="day" style="margin-bottom:6px">Best day</label><select id="day"><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option></select></div>
+    <div class="fld"><label for="day" style="margin-bottom:6px">Best day</label><select id="day"><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select></div>
   </div>
   <div class="fld"><label for="msg" style="margin-bottom:6px">Your message</label><textarea id="msg" readonly></textarea></div>
   <div class="row2"><button class="btn" id="copy" type="button">Copy message</button><a class="btn ghost" id="mail" href="mailto:youngman629@gmail.com">Email it</a></div>
@@ -572,7 +574,7 @@ const MODS=[['Professional Foundations','Missouri’s rules, ethics, scope of pr
 const GATES=[['Machine Ready','Set up, run and break down your machine on practice skin.'],['Cleared for Skin','Supervised work on people.'],['Floor Ready','Confirms your healed results are consistent.']];
 const CALLS=[
  ['You’re halfway through a line. Nick steps out to take a call. The client says, “You’re fine, keep going.”',0,'Your supervisor has to be present for the entire procedure. The client can’t waive that. Machine down, wait.'],
- ['It’s 11 p.m. You’re alone in the studio with your key and a fresh sheet of synthetic skin.',1,'That’s what the key is for. Practice on synthetic skin any hour you like.'],
+ ['It’s 11 p.m. You’re alone in the studio on your own door code, with a fresh sheet of synthetic skin.',1,'That’s what the code is for. Practice on synthetic skin any hour you like.'],
  ['You just passed Machine Ready. A walk-in wants a tiny star, and Nick is standing right there.',0,'Machine Ready covers practice skin only. People come after Cleared for Skin, even with your supervisor beside you.'],
  ['A friend offers their arm at your kitchen table. No money, just practice.',0,'Outside a licensed studio it’s unlicensed work, paid or not. It also ends your place in the program.'],
  ['You’re Cleared for Skin and registered with the state. The client has signed consent. Nick is at your station and staying.',1,'Cleared, registered, consented, supervised. Every box is checked, so this one counts toward your 50.']];
@@ -586,7 +588,7 @@ const FAKE=[['Listing','Midnite Blakc Tatoo Ink',1,'Misspellings on a label are 
 const READY=[['I can commit at least 8 hours every week','find 8 steady hours a week'],['I can get to W 103rd St in Kansas City during studio hours','sort out getting to the studio'],['I’m fine starting on synthetic skin, not people','talk about why synthetic skin comes first'],['I draw, or I’ll practice drawing every week','start a weekly drawing habit'],['I have an iPad and a Pencil, or a plan to get both','sort out an iPad and a Pencil'],['I have a plan for tuition','talk through payments'],['I’d stop mid-tattoo if my supervisor left the room','reread the stop rule on page 9']];
 
 /* ---------- state ---------- */
-const S={inked:{},at:0,dep:6,hrs:12,start:'',fee:100,tip:0,cnt:1,ready:[],told:false,nm:'',day:'Tuesday',pace:false,q:0,score:[],tray:[],trail:false,sk:3,ik:3,ai:AI.map(()=>false),boss:0,fake:[]};
+const S={inked:{},at:0,dep:6,hrs:12,start:'',fee:100,tip:0,cnt:50,ready:[],told:false,nm:'',day:'Tuesday',pace:false,q:0,score:[],tray:[],trail:false,sk:3,ik:3,ai:AI.map(()=>false),boss:0,fake:[]};
 const KEY='lti-flash-book';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S.inked))}catch(e){}};
 
