@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Learn to Ink flash book</title>
+<meta name="claude:search" content="Interactive 16-page zine for the Learn to Ink 2027 Missouri tattoo apprenticeship in Kansas City. Try needle depth, pull a line, make stop-or-go calls, plan 300 hours, see the pay split, kit, tuition and licensing road, then book a studio tour.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@500;700;800&family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bone:#ECEBE4; --bone2:#DEDDD4; --ink:#101112; --ink2:#1D1F20; --tiff:#81D8D0; --teal:#0A625D; --ox:#982C26; --skin:#D8C3AE;
+  --desk:#81D8D0; --deskfg:#101112; --deskline:rgba(16,17,18,.28);
+  --disp:"Grenze Gotisch","UnifrakturCook",Georgia,serif; --body:"Libre Franklin","Franklin Gothic Medium","Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--desk:#17191A;--deskfg:#ECEBE4;--deskline:rgba(236,235,228,.26)}}
+:root[data-theme=dark]{--desk:#17191A;--deskfg:#ECEBE4;--deskline:rgba(236,235,228,.26)}
+*{box-sizing:border-box}
+html{scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--desk);color:var(--deskfg);font:400 16px/1.5 var(--body)}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--fg,var(--deskfg));outline-offset:3px}
+
+/* bar and nav */
+.bar{position:sticky;top:0;z-index:30;background:var(--desk);display:flex;align-items:center;gap:16px;padding:8px 20px;min-height:60px}
+.mark{display:inline-flex;align-items:center;min-height:44px;font:800 26px/1 var(--disp);text-decoration:none;white-space:nowrap}
+.tally{margin-left:auto;font-size:14px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 20px;border:2px solid var(--fg);background:var(--fg);color:var(--bg);font-weight:700;text-decoration:none;cursor:pointer;border-radius:2px;text-align:center;line-height:1.25}
+.btn:hover{background:var(--hov);border-color:var(--hov);color:var(--hovfg)}
+.btn.ghost{background:transparent;color:var(--fg)}
+.btn.ghost:hover{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+[hidden]{display:none!important}
+.btn:disabled{opacity:.4;cursor:default;pointer-events:none}
+.bar,.turn{--fg:var(--deskfg);--bg:var(--desk);--hov:var(--deskfg);--hovfg:var(--desk)}
+.turn{display:none}.bar .btn{white-space:nowrap}
+
+/* pages */
+.book{max-width:680px;margin:0 auto;display:grid;gap:14px;padding:4px 0 40px}
+.page{position:relative;min-width:0;background:var(--bg);color:var(--fg);padding:44px 24px 40px;display:flex;flex-direction:column;gap:18px;--line:color-mix(in srgb,var(--fg) 26%,transparent)}
+.bone{--bg:var(--bone);--fg:var(--ink);--acc:var(--teal);--hov:var(--teal);--hovfg:var(--bone);--soft:var(--bone2)}
+.black{--bg:var(--ink);--fg:var(--bone);--acc:var(--tiff);--hov:var(--tiff);--hovfg:var(--ink);--soft:var(--ink2)}
+.tiff{--bg:#9BE0DA;--fg:var(--ink);--acc:var(--ink);--hov:var(--teal);--hovfg:var(--bone);--soft:#86CFC8}
+.page h2{font:700 clamp(40px,10vw,54px)/.95 var(--disp);text-wrap:balance}
+.page h3{font:700 17px/1.3 var(--body)}
+.lead{font-size:18px;line-height:1.45;max-width:34em}
+.fine{font-size:14px;line-height:1.45;max-width:48em}
+.pn{margin-top:auto;padding-top:8px;font-size:14px;font-weight:600;display:flex;justify-content:space-between;gap:12px}
+.rows>*{border-top:1px solid var(--line);padding:12px 0}
+.rows>*:last-child{border-bottom:1px solid var(--line)}
+.row2{display:flex;flex-wrap:wrap;gap:10px}
+.say{min-height:3em}
+.say b{font-weight:700}
+
+/* cover */
+.cover{justify-content:space-between;min-height:min(86vh,720px)}
+.wm{font:800 clamp(92px,27vw,168px)/.76 var(--disp);position:relative;margin:6px 0 0 -4px}
+.wm span{display:block}
+.wm .st{color:transparent;-webkit-text-stroke:1.5px var(--tiff)}
+.wm .fi{position:absolute;inset:0 -12px -30px 0;animation:pull 2.6s .3s cubic-bezier(.5,0,.3,1) both}
+@keyframes pull{from{clip-path:inset(-20px 100% -30px 0)}to{clip-path:inset(-20px 0 -30px 0)}}
+.cover .lead{font-size:21px;line-height:1.35;max-width:22em}
+
+/* flash */
+.sheet{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border:2px solid var(--fg);margin-top:2px}
+.sheet button{appearance:none;background:none;border:1px solid var(--line);padding:10px 8px 12px;cursor:pointer;display:grid;justify-items:center;gap:4px;min-width:0}
+.sheet button:hover{background:var(--soft)}
+.sheet b{font-size:15px}.sheet small{font-size:14px;line-height:1.3}
+.fl{display:block;width:100%;max-width:142px;aspect-ratio:1}
+.fl *{vector-effect:none}
+.fl .o{fill:none;stroke:#3F7FA6;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round;transition:stroke .5s,stroke-width .5s}
+.fl .b,.fl .t,.fl .r{stroke:none;opacity:0;transition:opacity .9s .35s}
+.fl .b{fill:#101112}.fl .t{fill:#6CCBC2}.fl .r{fill:#A8322B}
+.fl text{font:800 27px var(--disp);text-anchor:middle;fill:none;stroke:#3F7FA6;stroke-width:1}
+.fl.on .o{stroke:#101112;stroke-width:4.2}
+.fl.on .b,.fl.on .t,.fl.on .r{opacity:1}
+.fl.on text{fill:#101112;stroke:none}
+.stamp{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:600;line-height:1.35}
+.stamp i{flex:none;width:58px;height:58px;background:var(--bone);border:1px solid var(--line);padding:4px;display:block}
+.stamp.new i{animation:stamp .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes stamp{from{transform:scale(1.7) rotate(-9deg);opacity:0}}
+
+/* numbers */
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.nums b{display:block;font:700 clamp(38px,11vw,52px)/.9 var(--disp)}
+.nums span{font-size:14px;line-height:1.3;display:block;margin-top:4px}
+.step{display:grid;grid-template-columns:128px 1fr;gap:12px}
+.step b{font:700 25px/1.05 var(--disp)}
+
+/* controls */
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:44px;background:none;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:var(--fg)}
+input[type=range]::-moz-range-track{height:4px;background:var(--fg)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-12px;background:var(--tiff);border:3px solid var(--fg);border-radius:50%}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;background:var(--tiff);border:3px solid var(--fg);border-radius:50%}
+.black input[type=range]::-webkit-slider-thumb{border-color:var(--bone)}
+.fld label,.fld .lab{display:flex;justify-content:space-between;gap:12px;font-weight:600}
+.fld output{font-variant-numeric:tabular-nums}
+select,input[type=text],textarea{width:100%;min-height:46px;padding:9px 12px;background:transparent;border:2px solid var(--fg);border-radius:2px;font-size:16px}
+select option{color:#101112;background:#fff}
+textarea{min-height:168px;line-height:1.45;resize:vertical;background:var(--soft)}
+
+.scene{display:block;width:100%;height:auto;border:2px solid var(--fg)}
+.pad{position:relative;border:2px solid var(--fg);background:var(--skin);aspect-ratio:560/250;overflow:hidden}
+.pad svg,.pad canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pad canvas{touch-action:none;cursor:crosshair}
+.marks{display:flex;flex-wrap:wrap;gap:4px 22px;font-weight:600;font-variant-numeric:tabular-nums}
+
+/* modules */
+.mods details{border-top:1px solid var(--line)}
+.mods details:last-child{border-bottom:1px solid var(--line)}
+.mods summary{display:flex;align-items:center;gap:14px;min-height:46px;cursor:pointer;font-weight:600;list-style:none;padding:6px 0;line-height:1.25}
+.mods summary::-webkit-details-marker{display:none}
+.mods summary i{font:700 26px/1 var(--disp);width:28px;color:var(--acc);font-style:normal}
+.mods summary::after{content:"";margin-left:auto;flex:none;width:9px;height:9px;border:solid var(--fg);border-width:0 2px 2px 0;transform:rotate(45deg);margin-right:4px}
+.mods [open] summary::after{transform:rotate(-135deg)}
+.mods summary:hover{color:var(--acc)}
+.mods p{padding:0 24px 14px 42px;max-width:40em}
+
+.gate{display:grid;grid-template-columns:54px 1fr;gap:14px;align-items:start}
+.gate svg{width:54px;height:62px}
+.box{background:var(--fg);color:var(--bg);padding:18px 20px}
+.box h3{font:700 27px/1 var(--disp);margin-bottom:6px}
+
+.q{font:500 clamp(25px,6.6vw,31px)/1.12 var(--body);font-weight:600;font-size:21px;line-height:1.38;min-height:5.6em}
+.pips{display:flex;gap:8px}
+.pips i{width:26px;height:6px;border:1px solid var(--fg)}
+.pips i.y{background:var(--tiff)}.pips i.n{background:var(--ox);border-color:var(--ox)}
+
+.big{font:700 clamp(58px,17vw,80px)/1 var(--disp);font-variant-numeric:lining-nums}
+.tl{position:relative;height:66px;margin:6px 4px 0}
+.tl::before{content:"";position:absolute;left:0;right:0;top:9px;height:4px;background:var(--fg)}
+.tl span{position:absolute;top:0;font-size:14px;font-weight:600;padding-top:26px;transform:translateX(-50%);white-space:nowrap}
+.tl span::before{content:"";position:absolute;top:2px;left:50%;margin-left:-9px;width:18px;height:18px;border-radius:50%;background:var(--bone);border:3px solid var(--fg)}
+.tl span:first-child{transform:none}.tl span:first-child::before{left:9px}
+.tl span:last-child{transform:translateX(-100%);left:100%}.tl span:last-child::before{left:auto;right:0;background:var(--fg)}
+.split{display:flex;height:64px;border:2px solid var(--fg)}
+.split div{display:flex;align-items:center;padding:0 12px;font-weight:700;overflow:hidden;white-space:nowrap;transition:flex-grow .25s}
+.split .me{background:var(--tiff);color:var(--ink)}.split .tp{background:var(--bone);color:var(--ink)}.split .st{background:transparent}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);border:2px solid var(--fg)}
+.tabs button{min-height:46px;background:none;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);font-weight:600;cursor:pointer;padding:8px 6px}
+.tabs button[aria-selected=true]{background:var(--fg);color:var(--bg)}
+.tabs button:hover:not([aria-selected=true]){background:var(--soft)}
+.price{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.two{display:grid;gap:18px}
+.li li{padding:7px 0 7px 18px;position:relative;line-height:1.4}
+.li li::before{content:"";position:absolute;left:0;top:14px;width:8px;height:8px;background:var(--acc);transform:rotate(45deg)}
+.chk label{display:flex;align-items:center;gap:14px;min-height:48px;padding:8px 0;border-top:1px solid var(--line);cursor:pointer;line-height:1.35}
+.chk label:last-child{border-bottom:1px solid var(--line)}
+.chk input{appearance:none;-webkit-appearance:none;flex:none;width:26px;height:26px;border:2px solid var(--fg);margin:0;cursor:pointer;display:grid;place-items:center}
+.chk input:checked{background:var(--fg)}
+.chk input:checked::after{content:"";width:6px;height:12px;border:solid var(--tiff);border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.contact{display:grid;gap:4px}
+.contact a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:4px;overflow-wrap:anywhere}
+
+@media (min-width:560px){.sheet,.tabs{grid-template-columns:repeat(3,1fr)}.tabs{grid-template-columns:repeat(4,1fr)}.tabs button{border-bottom:0}.two.w{grid-template-columns:1fr 1fr}.page{padding:48px 40px 34px}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}}
+@media (max-width:559px){.formrow{display:grid;gap:12px}.bar{padding:8px 14px;gap:12px}.bar .btn{padding:9px 14px}.nums{grid-template-columns:repeat(2,1fr);gap:16px 8px}.step{grid-template-columns:1fr;gap:2px}}
+
+/* open book */
+@media (min-width:1000px){
+  body{min-height:100vh;display:flex;flex-direction:column}
+  .bar{padding:8px 32px}
+  .book{flex:1;width:min(1260px,calc(100vw - 48px));max-width:none;grid-template-columns:1fr 1fr;gap:0;padding:0;perspective:2600px;align-content:center;filter:drop-shadow(0 18px 26px rgba(0,0,0,.28))}
+  .page{grid-row:1;padding:30px 44px 18px;min-height:700px;visibility:hidden;backface-visibility:hidden}
+  .page.L{grid-column:1;transform-origin:100% 50%}.page.R{grid-column:2;transform-origin:0 50%}
+  .page.show{visibility:visible}
+  .page::after{content:"";position:absolute;top:0;bottom:0;width:64px;pointer-events:none}
+  .page.L::after{right:0;background:linear-gradient(to left,rgba(0,0,0,.2),transparent)}
+  .page.R::after{left:0;background:linear-gradient(to right,rgba(0,0,0,.14),transparent)}
+  .page h2{font-size:46px}
+  .cover{min-height:700px;padding-bottom:40px;justify-content:flex-start;gap:64px}.wm{font-size:clamp(140px,14vw,184px)}
+  .turn{display:flex;align-items:center;gap:10px;margin:0 auto}.tally{margin:0}
+  .turn select{width:auto;min-width:250px;border-color:var(--deskfg)}
+  .turn .btn{min-width:88px}
+  .rows>*{padding:9px 0}.li li{padding:4px 0 4px 18px}.li li::before{top:11px}.fld input[type=range]{height:36px}.contact{display:flex;flex-wrap:wrap;gap:0 24px}.page{gap:12px}.two.w{gap:18px}.stamp i{width:50px;height:50px}.mods summary{min-height:44px;padding:4px 0}.mods p{padding-bottom:10px}.box{padding:14px 18px}#msg{min-height:178px}#kpan{min-height:5.6em!important}#readySay{min-height:5em!important}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="mark" href="#p1" data-go="p1">Learn to Ink</a>
+<nav class="turn" aria-label="Turn pages">
+  <button class="btn ghost" id="prev" type="button">Back</button>
+  <select id="toc" aria-label="Go to page"></select>
+  <button class="btn" id="next" type="button">Next</button>
+</nav>
+  <span class="tally" id="tally" role="status"></span>
+  <a class="btn" href="#p16" data-go="p16">Book a tour</a>
+</header>
+
+<main class="book" id="book" aria-label="Learn to Ink flash book">
+
+<section class="page black cover" id="p1">
+  <p class="fine">2027 Missouri tattoo apprenticeship. Kansas City.</p>
+  <h1 class="wm" aria-label="Learn to Ink"><span class="st" aria-hidden="true">Learn<br>to Ink</span><span class="fi" aria-hidden="true">Learn<br>to Ink</span></h1>
+  <div style="display:grid;gap:20px">
+    <p class="lead">Try the trade before you apply. Set a needle, pull a line, and make the calls that get people hurt when they’re made wrong.</p>
+    <div class="row2"><a class="btn" href="#p2" data-go="p3">Open the book</a><a class="btn ghost" href="#p16" data-go="p16">Book a free tour</a></div>
+  </div>
+</section>
+
+<section class="page bone" id="p2">
+  <h2>Your flash sheet</h2>
+  <p class="lead" id="sheetSay">Six stencils, not inked yet. Finish a challenge and its piece gets lined and colored. Fill the sheet, then bring it to your tour.</p>
+  <div class="sheet" id="sheet"></div>
+  <p class="pn"><span>2</span></p>
+</section>
+
+<section class="page bone" id="p3">
+  <h2>The training is the job</h2>
+  <p class="lead">The old model had apprentices sweeping floors for years before anyone taught them anything. Here you study, practice, then prove it in a licensed studio.</p>
+  <div class="rows">
+    <div class="step"><b>Study</b><p>Ten online modules on your own schedule. Each has full lessons, a graded quiz and a module review.</p></div>
+    <div class="step"><b>Practice</b><p>Every lesson has a workbook page: a knowledge check, an assignment and evidence. Technique starts on synthetic skin.</p></div>
+    <div class="step"><b>Demonstrate</b><p>Show each skill in the studio under direct supervision. Your hours, labs and gates get signed off on paper.</p></div>
+  </div>
+  <div class="nums">
+    <div><b>300</b><span>documented practical hours</span></div>
+    <div><b>50</b><span>completed procedures</span></div>
+    <div><b>100</b><span>online lessons</span></div>
+    <div><b>3</b><span>studio gates</span></div>
+  </div>
+  <p class="fine">Missouri’s apprenticeship route sets the 300 hours and 50 procedures as minimums.</p>
+  <p class="pn"><span>3</span></p>
+</section>
+
+<section class="page black" id="p4">
+  <h2>Find the depth</h2>
+  <p>Ink has to land in the dermis. Too shallow and it sheds with the surface. Too deep and it spreads. Set the needle, then see how the line heals.</p>
+  <svg class="scene" viewBox="0 0 560 262" role="img" aria-label="Cross-section of skin with a needle, and the healed line beside it">
+    <rect width="560" height="262" fill="#ECEBE4"/>
+    <g id="skin">
+      <path d="M0 78Q60 70 120 78T240 78T340 76V108Q290 116 240 106T120 108T0 106Z" fill="#E3C2A6"/>
+      <path d="M0 106Q60 116 120 108T240 106T340 108V196H0Z" fill="#CF9C86"/>
+      <path d="M0 196H340V262H0Z" fill="#E7D08F"/>
+      <g fill="#F2E2B4"><circle cx="30" cy="222" r="17"/><circle cx="74" cy="238" r="19"/><circle cx="116" cy="219" r="16"/><circle cx="222" cy="240" r="19"/><circle cx="262" cy="219" r="16"/><circle cx="306" cy="236" r="19"/><circle cx="168" cy="240" r="18"/></g>
+      <g font-family="Libre Franklin,Arial,sans-serif" font-size="15" font-weight="600" fill="#101112"><text x="10" y="98">Epidermis</text><text x="10" y="154">Dermis</text><text x="10" y="216">Fat layer</text></g>
+    </g>
+    <g id="blob" fill="#101112"></g>
+    <g id="needle"><path d="M196-150H224V2L216 26H204L196 2Z" fill="#101112"/><path d="M205 26H215L210.6 78H209.4Z" fill="#55595B"/></g>
+    <line x1="340" y1="0" x2="340" y2="262" stroke="#101112" stroke-width="2"/>
+    <rect x="341" width="219" height="262" fill="#D8C3AE"/>
+    <text x="358" y="30" font-family="Libre Franklin,Arial,sans-serif" font-size="15" font-weight="600" fill="#101112" id="healT">Not healed yet</text>
+    <defs><filter id="blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6"/></filter></defs>
+    <g id="healed" fill="none" stroke-linecap="round"></g>
+  </svg>
+  <div class="fld"><label for="dep">Needle depth <output id="depO"></output></label><input type="range" id="dep" min="0" max="100" value="6"></div>
+  <p class="say" id="depSay" role="status">Skin has layers you can’t see from above. That’s why this takes months under supervision.</p>
+  <div class="row2"><button class="btn" id="heal" type="button">Heal the line</button></div>
+  <div data-stamp="dagger"></div>
+  <p class="pn"><span>4</span><span>A picture, not instruction. Skin varies by person and by body area.</span></p>
+</section>
+
+<section class="page bone" id="p5">
+  <h2>Pull one clean line</h2>
+  <p>Start at the dot and follow the stencil to the end in one pass. Slow hands pool the ink. Fast hands leave it thin.</p>
+  <div class="pad" id="pad"><svg viewBox="0 0 560 250" aria-hidden="true"><path id="guide" d="M50 170C120 20 200 40 262 122S420 240 508 76" fill="none" stroke="#3F7FA6" stroke-width="2.4" stroke-dasharray="7 6"/><circle cx="50" cy="170" r="11" fill="#3F7FA6"/><circle cx="508" cy="76" r="9" fill="none" stroke="#3F7FA6" stroke-width="3"/></svg><canvas id="cv" aria-label="Practice skin. Draw along the dotted stencil line. If you can’t draw here, use the Show me button."></canvas></div>
+  <div class="marks" id="marks" aria-hidden="true"><span>Drift –</span><span>Steadiness –</span><span>Finished –</span></div>
+  <p class="say" id="lineSay" role="status">Synthetic skin doesn’t bleed, flinch or sue. Every Learn to Ink apprentice starts on it.</p>
+  <div class="row2"><button class="btn" id="fresh" type="button">Fresh skin</button><button class="btn ghost" id="demo" type="button">Show me</button></div>
+  <div data-stamp="swallow"></div>
+  <p class="pn"><span>5</span></p>
+</section>
+
+<section class="page bone" id="p6">
+  <h2>Ten modules, in order</h2>
+  <p>Steps unlock as you finish them. Open one to see what it covers.</p>
+  <div class="mods" id="mods"></div>
+  <p class="fine">The online modules alone do not qualify you for a Missouri license. The supervised hours and procedures do that work.</p>
+  <p class="pn"><span>6</span></p>
+</section>
+
+<section class="page tiff" id="p7">
+  <h2>Three gates</h2>
+  <p class="lead">A gate decides what you’re allowed to do next. Being cleared for one task never clears you for the one after it.</p>
+  <div class="rows" id="gates"></div>
+  <div class="box"><h3>The supervisor stays in the room</h3><p>Missouri requires your supervisor to be present for the entire procedure. If they step away, you stop and wait.</p></div>
+  <p class="fine">Tattooing outside a licensed studio is unlicensed work, and it ends your place in the program.</p>
+  <p class="pn"><span>7</span></p>
+</section>
+
+<section class="page black" id="p8">
+  <h2>Tattoo or stop?</h2>
+  <p>Five situations you’ll meet for real. You’re the apprentice. Make the call.</p>
+  <div class="pips" id="pips" aria-hidden="true"></div>
+  <p class="q" id="q"></p>
+  <div class="row2" id="calls"><button class="btn" id="goBtn" type="button">Go ahead</button><button class="btn ghost" id="stopBtn" type="button">Stop</button></div>
+  <p class="say" id="callSay" role="status" style="min-height:6em"></p>
+  <div class="row2"><button class="btn" id="nextQ" type="button" hidden>Next situation</button></div>
+  <div data-stamp="eye"></div>
+  <p class="pn"><span>8</span></p>
+</section>
+
+<section class="page bone" id="p9">
+  <h2>Who’s in the room</h2>
+  <p class="lead">Nicholaus “Nick” Young teaches every studio session. No rotating instructors, and no video library standing in for a person.</p>
+  <div class="rows">
+    <div class="step"><b>Tattooing</b><p>Since 2010, licensed in Missouri since 2014.</p></div>
+    <div class="step"><b>License</b><p>Missouri practitioner 2014042818. Studio establishment 2025044808. Look both up with the state before you pay anyone, us included.</p></div>
+    <div class="step"><b>Reputation</b><p>4.9 across 28 Google reviews for New You Tattoo, and 5.0 across 3 for Learn to Ink, as of December 2026.</p></div>
+    <div class="step"><b>Studio</b><p>Inside KC Looks Salon &amp; Spa, 1024 W 103rd St. Tuesday to Saturday, 2 to 10 p.m.</p></div>
+  </div>
+  <h3>Ask any apprenticeship these four questions</h3>
+  <ul class="li">
+    <li>Who files my supervisory affidavit, and on what date?</li>
+    <li>Is a licensed supervisor beside me for the whole procedure?</li>
+    <li>Do I get signed records of my hours and procedures?</li>
+    <li>Is the full price in writing before I pay?</li>
+  </ul>
+  <p class="pn"><span>9</span></p>
+</section>
+
+<section class="page bone" id="p10">
+  <h2>The road to your license</h2>
+  <p>Missouri licenses tattooists through the Office of Tattooing, Body Piercing and Branding. You train on the apprenticeship route.</p>
+  <div class="two w">
+    <div><h3>Your supervisor</h3><ul class="li"><li>Holds a current license in the same field</li><li>Files the supervisory affidavit within 10 business days of starting</li><li>Is present for the entire procedure</li></ul></div>
+    <div><h3>You</h3><ul class="li"><li>Bloodborne pathogens training</li><li>First aid and CPR</li><li>Notarized application and $100 state fee</li><li>Proof of apprenticeship on state forms</li></ul></div>
+  </div>
+  <h3>Four records you keep from day one</h3>
+  <div class="rows">
+    <div class="step"><b>Coursework</b><p>Lessons, quizzes and signed module reviews.</p></div>
+    <div class="step"><b>Hours</b><p>Every practical hour, dated. At least 300.</p></div>
+    <div class="step"><b>Procedures</b><p>Each completed tattoo. At least 50.</p></div>
+    <div class="step"><b>Credentials</b><p>Bloodborne pathogens, first aid and CPR, kept current.</p></div>
+  </div>
+  <p class="fine">Source: 20 CSR 2267-2.010 and 2.020. The state makes the licensing decision, and finishing the program does not guarantee it.</p>
+  <p class="pn"><span>10</span></p>
+</section>
+
+<section class="page tiff" id="p11">
+  <h2>What’s your honest pace?</h2>
+  <p>Eight real hours a week beats an ambitious plan you abandon in March.</p>
+  <div class="fld"><label for="hrs">Practical hours a week <output id="hrsO"></output></label><input type="range" id="hrs" min="4" max="40" step="1" value="12"></div>
+  <div class="fld"><label for="start" style="margin-bottom:6px">Start date</label><select id="start"></select></div>
+  <div><p class="big" id="wk"></p><p class="lead" id="wkSay" role="status"></p></div>
+  <div class="tl" id="tl" aria-hidden="true"></div>
+  <p class="fine">Progress reviews land on days 14, 30, 60 and 90, then monthly. Coursework runs alongside your practical hours. This is arithmetic, not a promised completion date: supervised procedures depend on readiness, clients and studio time.</p>
+  <div data-stamp="watch"></div>
+  <p class="pn"><span>11</span></p>
+</section>
+
+<section class="page bone" id="p12">
+  <h2>Your kit</h2>
+  <p>Thirty items, included in tuition and issued at orientation. These are working tools, the same class of gear you’ll use on clients.</p>
+  <svg class="scene" viewBox="0 0 560 190" role="img" aria-label="Drawing of a wireless pen machine with a needle cartridge" id="kitArt">
+    <rect width="560" height="190" fill="#DEDDD4"/>
+    <g data-k="0"><rect x="196" y="62" width="176" height="66" rx="10" class="kf"/><path d="M196 70L164 78V112L196 120Z" class="kf"/><path d="M214 62V128M226 62V128M238 62V128" class="ks"/><rect x="372" y="54" width="98" height="82" rx="12" class="kf"/><path d="M392 54V136" class="ks"/><rect x="412" y="82" width="34" height="26" rx="4" class="ks" fill="none"/></g>
+    <g data-k="1"><path d="M164 80L120 86V104L164 110Z" class="kf"/><path d="M120 90L96 94V96L120 100Z" class="kf"/></g>
+    <g data-k="2"><path d="M34 186V136Q34 130 40 130H76Q82 130 82 136V186Z" class="kf"/><path d="M46 130V116L56 98H60L70 116V130Z" class="kf"/><path d="M34 150H82" class="ks"/></g>
+    <g data-k="3"><rect x="492" y="96" width="44" height="90" rx="5" class="kf"/><rect x="502" y="80" width="24" height="16" class="kf"/><path d="M492 122H536M492 160H536" class="ks"/></g>
+  </svg>
+  <div class="tabs" role="tablist" aria-label="Kit contents" id="ktabs"></div>
+  <div role="tabpanel" id="kpan" style="min-height:8.5em" aria-live="polite"></div>
+  <div class="box"><h3>A studio key</h3><p>Finish the online modules and you get 24/7 access to practice on synthetic skin. Skin on a person still waits for your gate and your supervisor.</p></div>
+  <p class="fine">Equipment ownership and transfer follow your signed enrollment agreement.</p>
+  <p class="pn"><span>12</span></p>
+</section>
+
+<section class="page black" id="p13">
+  <h2>Your cut</h2>
+  <p>Supervised tattoos start at $100. You keep 60% of the fee and every dollar of the tip. Move the numbers.</p>
+  <div class="fld"><label for="fee">Price of the tattoo <output id="feeO"></output></label><input type="range" id="fee" min="100" max="500" step="10" value="100"></div>
+  <div class="fld"><label for="tip">Tip <output id="tipO"></output></label><input type="range" id="tip" min="0" max="30" step="5" value="0"></div>
+  <div class="fld"><label for="cnt">Tattoos at that price <output id="cntO"></output></label><input type="range" id="cnt" min="1" max="50" value="1"></div>
+  <div class="split" id="split"><div class="me" id="sMe"></div><div class="tp" id="sTp"></div><div class="st" id="sSt"></div></div>
+  <div><p class="big" id="take"></p><p class="say" id="takeSay" role="status"></p></div>
+  <p class="fine">This is the split applied to numbers you picked. It is not an income forecast. Earnings aren’t guaranteed and depend on readiness, clients and studio time.</p>
+  <div data-stamp="gem"></div>
+  <p class="pn"><span>13</span></p>
+</section>
+
+<section class="page bone" id="p14">
+  <h2>Tuition</h2>
+  <div class="price"><p class="big">$8,500</p><p style="max-width:15em">2027 tuition. Your payment schedule is set in your enrollment agreement.</p></div>
+  <div class="two w">
+    <div><h3>Included</h3><ul class="li"><li>Ten modules with quizzes</li><li>The 2027 Workbook</li><li>Your 30-item kit</li><li>Bloodborne pathogens training</li><li>Supervised studio time</li></ul></div>
+    <div><h3>You cover</h3><ul class="li"><li>First aid and CPR, about $50</li><li>The $100 state application fee</li><li>At least 300 documented hours of your time</li></ul></div>
+  </div>
+  <h3>How enrolling works</h3>
+  <div class="rows">
+    <div class="step"><b>Apply</b><p>Send your application through learntoink.com.</p></div>
+    <div class="step"><b>Talk</b><p>Nick reviews it and walks you through the program.</p></div>
+    <div class="step"><b>Sign</b><p>Tuition, payments and equipment terms go in writing.</p></div>
+    <div class="step"><b>Start</b><p>Orientation on the 1st of the month. First review at day 14.</p></div>
+  </div>
+  <p class="pn"><span>14</span></p>
+</section>
+
+<section class="page bone" id="p15">
+  <h2>Are you ready?</h2>
+  <p>Check only what’s true today. An honest gap is a good thing to bring to a tour.</p>
+  <div class="chk" id="chk"></div>
+  <div><button class="btn" type="button" id="readyBtn">Read my answer</button></div>
+  <div class="say" id="readySay" role="status" style="min-height:7.5em"></div>
+  <div data-stamp="heart"></div>
+  <p class="pn"><span>15</span></p>
+</section>
+
+<section class="page black" id="p16">
+  <h2>Come see the studio</h2>
+  <p>Tours are free and take 30 minutes. See the room and ask the hard questions. This message fills itself in from your answers.</p>
+  <div class="formrow">
+    <div class="fld"><label for="nm" style="margin-bottom:6px">Your name</label><input type="text" id="nm" autocomplete="name"></div>
+    <div class="fld"><label for="day" style="margin-bottom:6px">Best day</label><select id="day"><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option></select></div>
+  </div>
+  <div class="fld"><label for="msg" style="margin-bottom:6px">Your message</label><textarea id="msg" readonly></textarea></div>
+  <div class="row2"><button class="btn" id="copy" type="button">Copy message</button><a class="btn ghost" id="mail" href="mailto:youngman629@gmail.com">Email it</a></div>
+  <p class="fine" id="copySay" role="status">Copy it, then text or email it. Nothing is sent from this page.</p>
+  <div class="contact">
+    <a href="tel:+18162557051">Call or text (816) 255-7051</a>
+    <a href="mailto:youngman629@gmail.com">youngman629@gmail.com</a>
+    <a href="https://learntoink.com" target="_blank" rel="noopener">Apply at learntoink.com</a>
+  </div>
+  <p class="fine">New You Tattoo LLC, operating as Learn to Ink. 1024 W 103rd St, Kansas City, MO 64114. Completing the program does not guarantee licensure, employment or income.</p>
+</section>
+</main>
+
+<style>.kf{fill:#ECEBE4;stroke:#101112;stroke-width:3;stroke-linejoin:round;transition:fill .2s}.ks{stroke:#101112;stroke-width:2.5;fill:none}[data-k].on .kf{fill:#81D8D0}</style>
+
+<script>
+{
+const $=id=>document.getElementById(id), calm=matchMedia('(prefers-reduced-motion:reduce)'), wide=matchMedia('(min-width:1000px)');
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), usd=v=>'$'+Math.round(v).toLocaleString('en-US');
+
+/* ---------- flash art ---------- */
+const ART={
+ dagger:`<path class="t" d="M58 74Q100 60 142 74L138 86Q100 74 62 86Z"/><path class="b" d="M100 82L117 82L100 190Z"/><circle class="r" cx="100" cy="21" r="11"/><path class="r" d="M91 36H109V68H91Z"/><path class="b" d="M60 152C52 164 50 170 55 176S68 176 68 168 64 158 60 152Z"/>
+  <path class="o" d="M83 82L100 190L117 82M100 88V172M58 74Q100 60 142 74L138 86Q100 74 62 86ZM91 36H109V68M91 36V68M91 45L109 41M91 54L109 50M91 63L109 59"/><circle class="o" cx="100" cy="21" r="13"/><circle class="o" cx="52" cy="80" r="7"/><circle class="o" cx="148" cy="80" r="7"/><path class="o" d="M60 152C52 164 50 170 55 176S68 176 68 168 64 158 60 152ZM144 128C138 137 136 142 140 146S150 146 150 140 147 133 144 128Z"/>`,
+ swallow:`<path class="t" d="M108 72C92 44 62 24 18 20C32 30 38 38 42 47L24 46C36 58 46 64 56 72L40 74C56 88 74 96 94 98Z"/><path class="t" d="M136 102C156 118 170 144 172 184C164 172 158 166 150 160L148 180C140 166 134 158 124 148L120 166C112 150 108 140 108 126Z"/><path class="b" d="M106 70C94 88 84 104 70 120L30 164L66 146L60 184L92 138C104 132 108 126 112 116C98 112 98 92 106 70Z"/><path class="r" d="M132 72C144 70 156 78 156 88C150 100 138 104 128 98C122 90 124 76 132 72Z"/>
+  <path class="o" d="M160 62C146 46 122 48 108 68C94 88 84 104 70 120L30 164L66 146L60 184L92 138C122 134 150 118 160 86L182 74Z"/><path class="o" d="M108 72C92 44 62 24 18 20C32 30 38 38 42 47L24 46C36 58 46 64 56 72L40 74C56 88 74 96 94 98M102 78C84 58 66 44 46 34M98 88C84 76 72 68 60 62M136 102C156 118 170 144 172 184C164 172 158 166 150 160L148 180C140 166 134 158 124 148L120 166C112 150 108 140 108 126M130 112C146 126 156 142 162 162M120 120C130 130 136 140 142 152"/><circle class="o" cx="150" cy="66" r="3"/><path class="o" d="M160 86L170 78"/>`,
+ watch:`<circle class="t" cx="100" cy="118" r="44"/><path class="b" d="M100 60A58 58 0 0 1 100 176A66 66 0 0 0 100 60Z"/><path class="r" d="M90 38H110V54H90Z"/>
+  <circle class="o" cx="100" cy="118" r="58"/><circle class="o" cx="100" cy="118" r="46"/><path class="o" d="M90 38H110V60H90ZM90 45H110M100 78V86M100 150V158M60 118H68M132 118H140M100 118V92M100 118L120 130"/><circle class="o" cx="100" cy="24" r="13"/><circle class="o" cx="100" cy="118" r="4"/><path class="o" d="M30 70L20 62M22 96L10 92M170 70L180 62M178 96L190 92"/>`,
+ eye:`<circle class="t" cx="100" cy="104" r="26"/><circle class="b" cx="100" cy="104" r="12"/><path class="b" d="M26 104Q100 34 174 104Q100 56 26 104Z"/><path class="r" d="M100 158C90 172 88 178 93 185S107 185 107 178 104 166 100 158Z"/>
+  <path class="o" d="M26 104Q100 34 174 104Q100 168 26 104ZM26 104Q100 56 174 104"/><circle class="o" cx="100" cy="104" r="26"/><circle class="o" cx="100" cy="104" r="12"/><path class="o" d="M100 158C90 172 88 178 93 185S107 185 107 178 104 166 100 158ZM100 44V14M68 50L56 24M132 50L144 24M42 68L20 50M158 68L180 50M50 142L36 158M150 142L164 158"/>`,
+ gem:`<path class="t" d="M62 58H138L172 92L100 172L28 92Z"/><path class="b" d="M138 58L172 92L100 172L130 92Z"/><path class="r" d="M62 58L70 92H28Z"/>
+  <path class="o" d="M62 58H138L172 92L100 172L28 92ZM28 92H172M62 58L70 92L100 58L130 92L138 58M70 92L100 172L130 92M100 40V16M66 44L54 24M134 44L146 24M182 74L192 66M18 74L8 66"/>`,
+ heart:`<path class="r" d="M100 180C38 136 16 96 32 62C46 34 84 34 100 66C116 34 154 34 168 62C184 96 162 136 100 180Z"/><path class="b" d="M168 62C184 96 162 136 100 180C146 132 158 98 152 46C160 50 165 55 168 62Z"/><path class="t" d="M6 104L30 100V132L8 138L16 121ZM194 96L170 92V124L194 128L185 112Z"/><path d="M24 92Q100 112 176 84V116Q100 144 24 124Z" fill="#ECEBE4"/>
+  <path class="o" d="M31 88C24 78 26 70 32 62C46 34 84 34 100 66C116 34 154 34 168 62C172 68 173 74 172 82M160 124C148 144 128 162 100 180C76 163 56 146 44 130M24 92Q100 112 176 84V116Q100 144 24 124ZM24 100L6 104L16 121L8 138L30 132L30 126M176 92L194 96L185 112L194 128L172 124L172 118M52 60Q60 50 72 54"/><text x="100" y="127">KC 2027</text>`
+};
+const PIECES=[['dagger','Find the depth','p4'],['swallow','Pull a line','p5'],['eye','Tattoo or stop','p8'],['watch','Set your pace','p11'],['gem','Work out your cut','p13'],['heart','Check you’re ready','p15']];
+const NAMES={dagger:'The dagger',swallow:'The swallow',eye:'The eye',watch:'The watch',gem:'The cut stone',heart:'The heart'};
+const svg=k=>`<svg class="fl${S.inked[k]?' on':''}" data-fl="${k}" viewBox="0 0 200 200" aria-hidden="true">${ART[k]}</svg>`;
+
+/* ---------- content ---------- */
+const MODS=[['Professional Foundations','Missouri’s rules, ethics, scope of practice, conduct and documentation.'],['Infection Prevention & Sterilization','Universal precautions, clean-to-dirty workflow, disinfection, sterilization and sharps.'],['Skin, Depth & Trauma','Skin anatomy, ink placement, blowouts, healing phases and when not to tattoo.'],['Machines: Coil to Wireless','Coil, rotary and wireless pen mechanics, stroke and voltage, ergonomics and maintenance.'],['Needles, Tubes, Cartridges & Pigments','Needle groupings, cartridge configurations, pigment properties and sterile setup.'],['Drawing, Design, Color & Stencils','Composition, placement flow, stencil prep, color that lasts and designs that read.'],['Technique on Synthetic Skin','Line consistency, depth control, shading and saturation drills before any live client.'],['Aftercare & Healed Results','Bandaging, client hygiene, spotting complications and knowing when to refer out.'],['Client Care & Supervised Procedures','Consent, consultations and your supervised live procedures.'],['Professional Development','Auditing your hours and procedures, preparing your license application, building a clientele.']];
+const GATES=[['Machine Ready','Set up, run and break down your machine on practice skin.'],['Cleared for Skin','Supervised work on people.'],['Floor Ready','Confirms your healed results are consistent.']];
+const CALLS=[
+ ['You’re halfway through a line. Nick steps out to take a call. The client says, “You’re fine, keep going.”',0,'Your supervisor has to be present for the entire procedure. The client can’t waive that. Machine down, wait.'],
+ ['It’s 11 p.m. You’re alone in the studio with your key and a fresh sheet of synthetic skin.',1,'That’s what the key is for. Practice on synthetic skin any hour you like.'],
+ ['You just passed Machine Ready. A walk-in wants a tiny star, and Nick is standing right there.',0,'Machine Ready covers practice skin only. People come after Cleared for Skin, even with your supervisor beside you.'],
+ ['A friend offers their arm at your kitchen table. No money, just practice.',0,'Outside a licensed studio it’s unlicensed work, paid or not. It also ends your place in the program.'],
+ ['You’re Cleared for Skin and registered with the state. The client has signed consent. Nick is at your station and staying.',1,'Cleared, registered, consented, supervised. Every box is checked, so this one counts toward your 50.']];
+const KIT=[['Machine','Prime X wireless pen','4.2mm fixed stroke, two 2,000 mAh batteries, charging dock and RCA converter.'],['Needles','22 boxes of Prime+ cartridges','Round liners 3 to 18, round shaders 5 to 18, curved magnums 7 to 17, magnums 7 to 15.'],['Ink','A full starting palette','Prime Black 8 oz, Eternal White 2 oz, a 12-bottle color sample set and five gray washes, 1 oz each.'],['Supplies','Prep, barrier and wash','Stencil Stuff 8 oz, black derm film (6 in by 8 yd) and Inkeeze Green Glide 16 oz.']];
+const READY=[['I can commit at least 8 hours every week','find 8 steady hours a week'],['I can get to W 103rd St in Kansas City during studio hours','sort out getting to the studio'],['I’m fine starting on synthetic skin, not people','talk about why synthetic skin comes first'],['I draw, or I’ll practice drawing every week','start a weekly drawing habit'],['I have a plan for tuition','talk through payments'],['I’d stop mid-tattoo if my supervisor left the room','reread the stop rule on page 8']];
+
+/* ---------- state ---------- */
+const S={inked:{},at:0,dep:6,hrs:12,start:'',fee:100,tip:0,cnt:1,ready:[],told:false,nm:'',day:'Tuesday',pace:false,q:0,score:[]};
+const KEY='lti-flash-book';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S.inked))}catch(e){}};
+
+function paintFlash(){
+  document.querySelectorAll('[data-fl]').forEach(e=>e.classList.toggle('on',!!S.inked[e.dataset.fl]));
+  const n=PIECES.filter(p=>S.inked[p[0]]).length;
+  $('tally').textContent=n===6?'Full sheet inked':n+(innerWidth<560?'/6 inked':' of 6 inked');
+  if(n===6)$('sheetSay').textContent='Every piece lined and colored. Bring this sheet to your tour and show Nick.';
+  document.querySelectorAll('[data-stamp]').forEach(d=>{const k=d.dataset.stamp,on=!!S.inked[k];
+    d.className='stamp';d.querySelector('span').textContent=on?NAMES[k]+' is inked on your sheet.':NAMES[k]+' is still a stencil.'});
+  document.querySelectorAll('#sheet button').forEach(b=>{b.querySelector('small').textContent=S.inked[b.dataset.k]?'Inked':'Page '+b.dataset.go.slice(1)});
+}
+function earn(k){ if(S.inked[k])return; S.inked[k]=1; save(); paintFlash(); message();
+  const d=document.querySelector(`[data-stamp="${k}"]`); d.classList.add('new'); }
+
+/* ---------- page turning ---------- */
+const pages=[...document.querySelectorAll('.page')], last=pages.length/2-1;
+pages.forEach((p,i)=>{p.classList.add(i%2?'R':'L');p.tabIndex=-1});
+const titles=['Cover and flash sheet','How it works, needle depth','Pull a line, ten modules','Three gates, tattoo or stop','Your teacher, your license','Your pace, your kit','Your cut, tuition','Ready check, book a tour'];
+$('toc').innerHTML=titles.map((t,i)=>`<option value="${i}">${t}</option>`).join('');
+let anims=[];
+function settle(){anims.forEach(a=>{try{a.cancel()}catch(e){}});anims=[];
+  pages.forEach((p,i)=>{p.classList.toggle('show',(i>>1)===S.at);p.style.zIndex='';});
+  $('prev').disabled=S.at===0;$('next').disabled=S.at===last;$('toc').value=S.at;}
+function turnTo(n){n=clamp(n,0,last);if(n===S.at)return;
+  settle();const from=S.at,fwd=n>from;S.at=n;
+  if(calm.matches||!wide.matches){settle();return}
+  const [oL,oR,nL,nR]=[pages[from*2],pages[from*2+1],pages[n*2],pages[n*2+1]];
+  const out=fwd?oR:oL,inn=fwd?nL:nR,under=fwd?nR:nL,s=fwd?-1:1;
+  under.classList.add('show');out.style.zIndex=3;inn.style.zIndex=3;under.style.zIndex=0;
+  $('prev').disabled=n===0;$('next').disabled=n===last;$('toc').value=n;
+  const a=out.animate([{transform:'rotateY(0)',filter:'brightness(1)'},{transform:`rotateY(${90*s}deg)`,filter:'brightness(.6)'}],{duration:260,easing:'cubic-bezier(.5,0,.9,.6)',fill:'forwards'});
+  anims=[a];
+  a.onfinish=()=>{out.classList.remove('show');inn.classList.add('show');
+    const b=inn.animate([{transform:`rotateY(${-90*s}deg)`,filter:'brightness(.6)'},{transform:'rotateY(0)',filter:'brightness(1)'}],{duration:320,easing:'cubic-bezier(.1,.5,.3,1)'});
+    anims.push(b);b.onfinish=settle;};
+}
+function go(id){const i=pages.findIndex(p=>p.id===id);if(i<0)return;
+  if(wide.matches){turnTo(i>>1);scrollTo({top:0,behavior:calm.matches?'auto':'smooth'})}
+  else pages[i].scrollIntoView({behavior:calm.matches?'auto':'smooth',block:'start'});
+  pages[i].focus({preventScroll:true});}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(!a)return;e.preventDefault();
+  go(!wide.matches&&a.dataset.go==='p3'?'p2':a.dataset.go)});
+$('prev').onclick=()=>turnTo(S.at-1);$('next').onclick=()=>turnTo(S.at+1);$('toc').onchange=e=>turnTo(+e.target.value);
+document.addEventListener('keydown',e=>{if(!wide.matches||e.altKey||e.metaKey||e.ctrlKey||e.target.closest('input,select,textarea,[role=tab]'))return;
+  if(e.key==='ArrowRight')turnTo(S.at+1);if(e.key==='ArrowLeft')turnTo(S.at-1)});
+wide.addEventListener('change',()=>{settle();sizePad()});
+
+/* ---------- depth ---------- */
+const HP='M362 196C390 90 420 80 450 140S500 190 540 90';
+const zone=d=>d<34?0:d<=72?1:2;
+let healedNow=false;
+function depth(){const d=S.dep;$('dep').value=d;
+  const y=d*1.55;$('needle').setAttribute('transform',`translate(0 ${(y-4).toFixed(1)})`);
+  const tip=74+y,z=zone(d);$('depO').textContent=['In the epidermis','In the dermis','In the fat layer'][z]; if(d<4)$('depO').textContent='Above the skin';
+  $('dep').setAttribute('aria-valuetext',$('depO').textContent);
+  $('blob').innerHTML=d<4?'':z===2?`<ellipse cx="210" cy="${tip}" rx="46" ry="13" opacity=".28"/><ellipse cx="210" cy="${tip}" rx="24" ry="8" opacity=".55"/>`:`<ellipse cx="210" cy="${tip-2}" rx="${z?9:6}" ry="${z?7:4}"/>`;
+  if(!healedNow){$('healed').innerHTML='';$('healT').textContent='Not healed yet'}}
+$('dep').oninput=e=>{S.dep=+e.target.value;healedNow=false;depth()};
+$('heal').onclick=()=>{healedNow=true;depth();const z=zone(S.dep),say=$('depSay');
+  if(S.dep<4){healedNow=false;depth();say.textContent='The needle hasn’t touched skin. Bring it down first.';return}
+  $('healT').textContent=['Healed: patchy','Healed: crisp','Healed: blown out'][z];
+  $('healed').innerHTML=[`<path d="${HP}" stroke="#101112" stroke-opacity=".4" stroke-width="3" stroke-dasharray="16 13 5 18"/>`,`<path d="${HP}" stroke="#101112" stroke-width="6.5"/>`,`<path d="${HP}" stroke="#2C4B66" stroke-opacity=".7" stroke-width="22" filter="url(#blur)"/><path d="${HP}" stroke="#101112" stroke-opacity=".75" stroke-width="8"/>`][z];
+  say.innerHTML=['<b>Too shallow.</b> The epidermis renews itself, and the ink leaves with it. This client comes back for a touch-up. Go deeper.','<b>That’s the one.</b> The dermis holds ink in place, so the line stays where you put it. Now picture doing it by feel on ribs, then on a wrist.','<b>Too deep.</b> Ink in the fat layer drifts and leaves a blue shadow around the line. That’s a blowout, and it doesn’t wash off. Ease up.'][z];
+  if(z===1)earn('dagger')};
+
+/* ---------- line pull ---------- */
+const cv=$('cv'),cx=cv.getContext('2d'),guide=$('guide'),GL=guide.getTotalLength(),GP=Array.from({length:161},(_,i)=>guide.getPointAtLength(GL*i/160));
+let pts=[],down=false,tries=0,demoRAF=0;
+function sizePad(){const r=cv.getBoundingClientRect(),k=Math.min(devicePixelRatio||1,2);if(!r.width)return;cv.width=r.width*k;cv.height=r.height*k;cx.setTransform(cv.width/560,0,0,cv.height/250,0,0);draw()}
+function draw(){cx.clearRect(0,0,560,250);cx.lineCap='round';cx.strokeStyle='#101112';let w=5;
+  for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],v=Math.hypot(b.x-a.x,b.y-a.y)/Math.max(b.t-a.t,1);
+    w+=(clamp(9-v*9,1.4,9)-w)*.22;cx.lineWidth=w;cx.globalAlpha=v>1.3?.6:1;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}cx.globalAlpha=1}
+const at=e=>{const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*560,y:(e.clientY-r.top)/r.height*250,t:e.timeStamp}};
+function wipe(){cancelAnimationFrame(demoRAF);pts=[];draw()}
+cv.onpointerdown=e=>{e.preventDefault();wipe();const p=at(e);if(Math.hypot(p.x-50,p.y-170)>42){$('lineSay').textContent='Start on the solid dot.';return}
+  down=true;try{cv.setPointerCapture(e.pointerId)}catch(_){}pts=[p]};
+cv.onpointermove=e=>{if(!down)return;const p=at(e),l=pts[pts.length-1];if(Math.hypot(p.x-l.x,p.y-l.y)<1.5)return;pts.push(p);draw()};
+cv.onpointercancel=()=>{down=false};
+cv.onpointerup=()=>{if(!down)return;down=false;judge(false)};
+function judge(isDemo){
+  let sum=0,far=0;const seen=new Set();
+  for(const p of pts){let m=1e9,mi=0;GP.forEach((g,i)=>{const d=Math.hypot(g.x-p.x,g.y-p.y);if(d<m){m=d;mi=i}});sum+=m;if(m<26)for(let j=mi-3;j<=mi+3;j++)seen.add(j);far=Math.max(far,m)}
+  const drift=sum/Math.max(pts.length,1),cov=Math.min(100,Math.round([...seen].filter(i=>i>=0&&i<=160).length/161*100));
+  /* pace over ten equal slices, so sampling jitter does not count against anyone */
+  const seg=[];let L=0;for(let i=1;i<pts.length;i++)L+=Math.hypot(pts[i].x-pts[i-1].x,pts[i].y-pts[i-1].y);
+  let acc=0,t0=pts[0]?pts[0].t:0;for(let i=1;i<pts.length;i++){acc+=Math.hypot(pts[i].x-pts[i-1].x,pts[i].y-pts[i-1].y);if(acc>=L/10){seg.push(acc/Math.max(pts[i].t-t0,1));acc=0;t0=pts[i].t}}
+  const mu=seg.reduce((a,b)=>a+b,0)/(seg.length||1),sd=Math.sqrt(seg.reduce((a,b)=>a+(b-mu)**2,0)/(seg.length||1)),st=isDemo?98:Math.round(clamp(100-sd/(mu||1)*90,0,100));
+  $('marks').innerHTML=`<span>Drift ${drift.toFixed(1)}</span><span>Steadiness ${st}%</span><span>Finished ${cov}%</span>`;
+  const say=$('lineSay');
+  if(isDemo){say.textContent='One pass, one speed, eyes ahead of the needle. Try to match it.';earn('swallow');return}
+  if(cov<88){say.innerHTML='<b>You lifted early.</b> A restart leaves a visible join. Go again and carry it all the way to the open circle.';return}
+  tries++;
+  if(drift<=6.5&&st>=55){say.innerHTML='<b>Clean pull.</b> On the stencil and at one speed. Now imagine it on skin that’s breathing.';earn('swallow')}
+  else if(drift<=6.5){say.innerHTML='<b>On the line, uneven speed.</b> See where it swells and thins. Set one pace and keep it.';earn('swallow')}
+  else if(tries>=3){say.innerHTML='<b>Still wandering, and that’s normal.</b> You kept at it, which is most of an apprenticeship. The swallow is yours.';earn('swallow')}
+  else say.innerHTML='<b>You drifted off the stencil.</b> Look at where the line is going, not at the tip. Move your whole arm.'}
+$('fresh').onclick=()=>{wipe();$('marks').innerHTML='<span>Drift –</span><span>Steadiness –</span><span>Finished –</span>';$('lineSay').textContent='New skin. Start on the solid dot.'};
+$('demo').onclick=()=>{wipe();const mk=i=>({x:GP[i].x,y:GP[i].y,t:i*7.5});if(calm.matches){pts=GP.map((_,i)=>mk(i));draw();judge(true);return}
+  let i=0;const f=()=>{for(let k=0;k<2&&i<=160;k++)pts.push(mk(i++));draw();if(i<=160)demoRAF=requestAnimationFrame(f);else judge(true)};f()};
+
+/* ---------- stop or go ---------- */
+function showQ(){const n=S.score.length;$('pips').innerHTML=CALLS.map((_,i)=>`<i class="${i<n?(S.score[i]?'y':'n'):''}"></i>`).join('');
+  const done=S.q>=CALLS.length,answered=n>S.q;
+  $('calls').style.visibility=done||answered?'hidden':'';$('nextQ').hidden=!(answered||done);
+  if(done){const g=S.score.filter(Boolean).length;$('q').textContent=g===5?'Five for five. You’d keep your place, and your clients would keep their skin.':`${g} of 5. The misses are the ones worth knowing before you hold a machine.`;
+    $('callSay').textContent='The short version: licensed studio, right gate, active registration, supervisor present start to finish. Miss one and you stop.';$('nextQ').textContent='Run it again';earn('eye');return}
+  $('q').textContent=CALLS[S.q][0];$('nextQ').textContent=S.q===4?'See how you did':'Next situation';
+  if(answered)$('callSay').innerHTML=`<b>${S.score[S.q]?'Right call.':'Wrong call.'}</b> ${CALLS[S.q][2]}`;else $('callSay').textContent=''}
+const call=v=>{if(S.score.length>S.q)return;S.score.push(CALLS[S.q][1]===v);showQ();$('nextQ').focus({preventScroll:true})};
+$('goBtn').onclick=()=>call(1);$('stopBtn').onclick=()=>call(0);
+$('nextQ').onclick=()=>{if(S.q>=5){S.q=0;S.score=[]}else S.q++;showQ();if(S.q<5)$('goBtn').focus({preventScroll:true})};
+
+/* ---------- pace ---------- */
+const now=new Date(),starts=Array.from({length:12},(_,i)=>new Date(now.getFullYear(),now.getMonth()+1+i,1));
+const long=d=>d.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}),short=d=>d.toLocaleDateString('en-US',{month:'short',day:'numeric'}),monthY=d=>d.toLocaleDateString('en-US',{month:'long',year:'numeric'});
+$('start').innerHTML=starts.map(d=>`<option>${long(d)}</option>`).join('');
+const plan=()=>{const w=Math.ceil(300/S.hrs),s=starts.find(d=>long(d)===S.start)||starts[0],e=new Date(s);e.setDate(e.getDate()+w*7);return{w,s,e}};
+function pace(){const{w,s,e}=plan();$('hrs').value=S.hrs;$('hrsO').textContent=S.hrs+' hours';$('wk').textContent=w+' weeks';
+  const per=50/w;$('wkSay').textContent=`to log 300 hours, which lands in ${monthY(e)}. Along the way you’d need ${per<1?'a supervised procedure about every '+Math.round(7/per)+' days':'about '+(Math.round(per*2)/2)+' supervised procedures a week'} to reach 50.`;
+  const D=w*7,m=[14,30,60,90].filter(d=>d<D*.86&&d>D*.0),keep=[];let lastP=0;for(const d of m){const p=d/D*100;if(p-lastP>=(keep.length?16:20)&&p<82){keep.push([d,p]);lastP=p}}
+  $('tl').innerHTML=`<span style="left:0">${short(s)}</span>`+keep.map(k=>`<span style="left:${k[1]}%">Day ${k[0]}</span>`).join('')+`<span>${short(e)}</span>`}
+const paceTouched=()=>{S.pace=true;pace();message();earn('watch')};
+$('hrs').oninput=e=>{S.hrs=+e.target.value;pace()};$('hrs').onchange=paceTouched;
+$('start').onchange=e=>{S.start=e.target.value;paceTouched()};
+
+/* ---------- cut ---------- */
+function cut(){const{fee,tip,cnt}=S,mine=fee*.6*cnt,tp=fee*tip/100*cnt,st=fee*.4*cnt;
+  for(const k of['fee','tip','cnt'])$(k).value=S[k];
+  $('feeO').textContent=usd(fee);$('tipO').textContent=tip+'%';$('cntO').textContent=cnt;
+  $('sMe').style.flex=mine+' 1 0';$('sMe').textContent='You '+usd(mine);$('sTp').style.flex=tp+' 1 0';$('sTp').style.display=tp?'':'none';$('sTp').textContent=tip>=20?'Tip':'';$('sTp').style.padding=tip>=20?'':'0';$('sSt').style.flex=st+' 1 0';$('sSt').textContent='Studio '+usd(st);
+  $('take').textContent=usd(mine+tp);$('takeSay').textContent=`to you from ${cnt===1?'one tattoo':cnt+' tattoos'} at ${usd(fee)}${tip?`, including ${usd(tp)} in tips`:''}. The studio’s share is ${usd(st)}.`}
+for(const k of['fee','tip','cnt']){$(k).oninput=e=>{S[k]=+e.target.value;cut()};$(k).onchange=()=>earn('gem')}
+
+/* ---------- kit ---------- */
+let kt=0;const ktabs=$('ktabs');
+ktabs.innerHTML=KIT.map((k,i)=>`<button type="button" role="tab" id="kt${i}" aria-controls="kpan">${k[0]}</button>`).join('');
+function kit(i,f){kt=(i+4)%4;[...ktabs.children].forEach((b,j)=>{b.setAttribute('aria-selected',j===kt);b.tabIndex=j===kt?0:-1});if(f)ktabs.children[kt].focus();
+  $('kpan').setAttribute('aria-labelledby','kt'+kt);$('kpan').innerHTML=`<h3 style="margin-bottom:4px">${KIT[kt][1]}</h3><p>${KIT[kt][2]}</p>`;document.querySelectorAll('[data-k].on,#kitArt [data-k]').forEach(g=>g.classList.toggle('on',+g.dataset.k===kt))}
+ktabs.onclick=e=>{const b=e.target.closest('button');if(b)kit([...ktabs.children].indexOf(b))};
+ktabs.onkeydown=e=>{if(e.key==='ArrowRight')kit(kt+1,1);if(e.key==='ArrowLeft')kit(kt-1,1)};
+
+/* ---------- ready + message ---------- */
+$('chk').innerHTML=READY.map((r,i)=>`<label><input type="checkbox" id="r${i}">${r[0]}</label>`).join('');
+$('chk').onchange=()=>{S.ready=READY.map((_,i)=>$('r'+i).checked);if(S.told)tell();message()};
+const gaps=()=>READY.filter((_,i)=>!S.ready[i]).map(r=>r[1]);
+const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+function tell(){const g=gaps(),n=6-g.length;
+  $('readySay').innerHTML=n===6?'<b>Book the tour.</b> Nothing on this list is in your way. Come see the studio and bring your questions about the enrollment agreement.':n>=4?`<b>Close. Tour now, enroll once it’s settled.</b> Before you sign, ${list(g)}.`:n>=1?`<b>Tour first, no rush.</b> You have real things to work out: ${list(g)}. A tour costs nothing and settles some of them.`:'<b>Not yet, and that’s useful to know.</b> Pick one line above and make it true this month. Then come see the studio.'}
+$('readyBtn').onclick=()=>{S.told=true;S.ready=READY.map((_,i)=>$('r'+i).checked);tell();message();earn('heart')};
+function message(){const{w,s}=plan(),g=gaps(),n=PIECES.filter(p=>S.inked[p[0]]).length;
+  const L=[`Hi Nick, ${S.nm?`this is ${S.nm}. `:''}I’d like to book a free 30-minute studio tour. ${S.day} works best for me.`];
+  if(S.pace)L.push(`I’m looking at starting ${long(s)} with about ${S.hrs} hours a week, which puts 300 hours at around ${w} weeks.`);
+  if(S.told&&g.length)L.push(`Before I enroll I want to ${list(g)}.`);
+  if(S.told&&!g.length)L.push('I went through the ready check and I’m clear on all six.');
+  if(n)L.push(n===6?'I inked the full flash sheet.':`I’ve inked ${n} of the 6 flash pieces so far.`);
+  $('msg').value=L.join('\n\n');$('mail').href='mailto:youngman629@gmail.com?subject='+encodeURIComponent('Studio tour')+'&body='+encodeURIComponent($('msg').value)}
+$('nm').oninput=e=>{S.nm=e.target.value.trim();message()};$('day').onchange=e=>{S.day=e.target.value;message()};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('msg').value);$('copySay').textContent='Copied. Text it to (816) 255-7051 or paste it into an email.'}catch(e){$('msg').focus();$('msg').select();$('copySay').textContent='Copying is blocked here. The message is selected, so press and hold, or use Ctrl or Cmd and C.'}};
+
+/* ---------- boot ---------- */
+$('mods').innerHTML=MODS.map((m,i)=>`<details name="mod"${i?'':' open'}><summary><i>${i+1}</i>${m[0].replace('&','&amp;')}</summary><p>${m[1]}</p></details>`).join('');
+$('gates').innerHTML=GATES.map((g,i)=>`<div class="gate"><svg viewBox="0 0 54 62" aria-hidden="true"><path d="M4 60V27A23 23 0 0 1 50 27V60Z" fill="${i===0?'none':i===1?'#4C9E97':'#101112'}" stroke="#101112" stroke-width="3"/><path d="M27 5V60M4 38H50" stroke="${i===2?'#9BE0DA':'#101112'}" stroke-width="2.5"/></svg><div><h3 style="font:700 27px/1 var(--disp);margin-bottom:4px">${g[0]}</h3><p>${g[1]}</p></div></div>`).join('');
+function start(d){
+  try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');PIECES.forEach(p=>{if(s&&s[p[0]])S.inked[p[0]]=1})}catch(e){}
+  if(d&&typeof d==='object')for(const k in S)if(k in d&&typeof d[k]===typeof S[k])S[k]=d[k];
+  S.at=clamp(S.at|0,0,last);S.q=clamp(S.q|0,0,5);
+  $('sheet').innerHTML=PIECES.map(p=>`<button type="button" data-k="${p[0]}" data-go="${p[2]}">${svg(p[0])}<b>${p[1]}</b><small></small></button>`).join('');
+  document.querySelectorAll('[data-stamp]').forEach(e=>e.innerHTML=`<i>${svg(e.dataset.stamp)}</i><span></span>`);
+  S.ready.forEach((v,i)=>{if($('r'+i))$('r'+i).checked=!!v});$('nm').value=S.nm;$('day').value=S.day;if(S.start)$('start').value=S.start;
+  settle();depth();sizePad();showQ();pace();cut();kit(0);if(S.told)tell();paintFlash();message();
+}
+new ResizeObserver(sizePad).observe($('pad'));
+const hot=window.claude&&window.claude.hot;
+if(hot&&hot.snapshot)hot.snapshot(()=>S);
+if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data||{});
+}
+</script>
+</body>
+</html>
