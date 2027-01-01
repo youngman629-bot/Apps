@@ -1,0 +1,38 @@
+// Drives the exported web build in preview mode. Usage: npm run build:web && node tests/walkthrough.cjs [screenshot dir]
+const { chromium } = require('playwright'); const http = require('http'), fs = require('fs'), path = require('path');
+const root = path.join(__dirname, '../dist'), out = process.argv[2];
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.png': 'image/png', '.ttf': 'font/ttf', '.css': 'text/css', '.ico': 'image/x-icon' };
+const server = http.createServer((q, r) => {
+  const u = decodeURIComponent(q.url.split('?')[0]); let f = path.join(root, u);
+  if (!fs.existsSync(f) || fs.statSync(f).isDirectory()) f = [f + '.html', path.join(f, 'index.html'), path.join(path.dirname(f), '[id].html')].find((x) => fs.existsSync(x)) || path.join(root, '+not-found.html');
+  r.writeHead(200, { 'content-type': types[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r);
+});
+(async () => {
+  await new Promise((ok) => server.listen(0, ok)); const base = `http://127.0.0.1:${server.address().port}`;
+  const b = await chromium.launch(); const ctx = await b.newContext({ viewport: { width: 393, height: 852 }, deviceScaleFactor: out ? 2 : 1, hasTouch: true, isMobile: true }); const p = await ctx.newPage();
+  p.setDefaultTimeout(6000); const errors = []; p.on('pageerror', (e) => errors.push(e.message)); p.on('console', (m) => m.type() === 'error' && errors.push(m.text())); p.on('dialog', (d) => d.accept());
+  const vis = (l) => l.locator('visible=true').first(); const btn = (n) => vis(p.getByRole('button', { name: n })); const see = (t) => vis(p.getByText(t)).waitFor(); const fill = (l, v) => vis(p.getByLabel(l, { exact: true })).fill(v);
+  const shot = async (n) => { if (out) { await p.waitForTimeout(350); await p.screenshot({ path: `${out}/${n}.png` }); } }; const go = async (u) => { await p.goto(base + u); await p.waitForTimeout(250); };
+  const step = async (n, f) => { try { await f(); console.log('ok  ', n); } catch (e) { console.log('FAIL', n, '|', e.message.split('\n')[0]); process.exitCode = 1; await p.screenshot({ path: `${out || '/tmp'}/FAIL-${n.replace(/\W+/g, '-')}.png` }); } };
+  await step('guest home', async () => { await go('/'); await see('Learn it right. Do it legally.'); await shot('home'); });
+  await step('guide search', async () => { await go('/guide'); await see('Get licensed'); await shot('guide'); await fill('Search the Missouri guide', 'spore'); await see('Sterilization and waste'); });
+  await step('article', async () => { await go('/article/routes'); await see('Official sources'); await shot('article'); });
+  await step('guest sent to join', async () => { await go('/post/p1'); await see('1 reply'); await btn('Join to reply').click(); await see('Who’s joining?'); await shot('join'); });
+  await step('underage refused', async () => { await vis(p.getByRole('radio', { name: /^Apprentice/ })).click(); await btn('Continue').click(); await fill('Display name', 'Test Artist'); await fill('Email', 'a@b.co'); await fill('Password', 'longpassword1'); await fill('Birth date', '01/01/2015'); await vis(p.getByRole('checkbox')).click(); await btn('Create account').click(); await see(/18 and older/); await shot('signup'); });
+  await step('join', async () => { await fill('Birth date', '05/05/1995'); await btn('Create account').click(); await see(/your path to a license/); await shot('home-member'); });
+  await step('practice log', async () => { await go('/log'); await fill('Hours', '6.5'); await fill('Completed procedures', '2'); await fill('Supervisor present', 'Sample Mentor A'); await btn('Save entry').click(); await see('6.5 of 300 hours'); await see('2 of 50 procedures'); await shot('log'); });
+  await step('future log refused', async () => { await fill('Date', '01/01/2099'); await fill('Hours', '1'); await btn('Save entry').click(); await see(/Enter a past date/); });
+  await step('mentor intro', async () => { await go('/mentors'); await shot('mentors'); await vis(p.getByRole('link', { name: /One apprentice seat/ })).click(); await shot('mentor'); await fill('Your message', 'I have been drawing for two years and can be there three days a week.'); await btn('Send introduction').click(); await see('Introduction sent'); });
+  await step('post and reply', async () => { await go('/new-post'); await fill('Title', 'Best paper for flash?'); await fill('Details', 'What weight are you using for spit shading?'); await btn('Post').click(); await see('0 replies'); await fill('Your reply', 'Trying 300gsm.'); await btn('Post reply').click(); await see('1 reply'); });
+  await step('community', async () => { await go('/community'); await see('Best paper for flash?'); await shot('community'); });
+  await step('report', async () => { await go('/post/p1'); await vis(p.getByRole('link', { name: 'Report' })).click(); await see('What’s wrong?'); await btn('Send').click(); await see('Thank you'); await shot('report'); });
+  await step('block hides and unblock restores', async () => { await go('/post/p2'); await vis(p.getByRole('link', { name: 'Block' })).click(); await p.waitForTimeout(400); await go('/community'); await see('Best paper for flash?'); if (await p.getByText(/before my 17-year-old/).count()) throw new Error('still visible'); await go('/account'); await vis(p.getByRole('link', { name: 'Unblock' })).click(); await see(/haven’t blocked/); });
+  await step('unverified cannot list', async () => { await go('/listing'); await see('Verify your license first'); });
+  await step('verify then list', async () => { await go('/verify'); await vis(p.getByRole('radio', { name: 'Mentor partner' })).click(); await fill('License number', 'TEST-1'); await btn('Send for review').click(); await see('We have your request'); await go('/staff'); await shot('staff'); await btn('Approve').click(); await see('None waiting.'); await go('/listing'); await fill('Headline', 'Apprentice seat for a patient artist'); await fill('About the apprenticeship', 'Three days a week, sanitation first, drawing reviewed every Friday.'); await fill('City', 'Kansas City'); await btn('Save listing').click(); await see('Apprentice seat for a patient artist'); });
+  await step('checklist persists', async () => { await go('/checklist/studio'); await vis(p.getByRole('checkbox')).click(); await see(/^\s*1 of/); await shot('checklist'); await go('/checklist/studio'); await see(/^\s*1 of/); });
+  await step('tools', async () => { await go('/needles'); await see('7 needles, 0.35 mm thick (#12)'); await go('/deadline'); await see('File by'); await go('/learn'); await see(/American Academy/); await shot('learn'); await vis(p.getByRole('radio', { name: 'Tools' })).click(); await see('Needle decoder'); });
+  await step('legal pages', async () => { for (const [u, t] of [['/privacy', 'What we collect from members'], ['/terms', 'Not a government service'], ['/rules', 'What happens'], ['/support', 'Help and contact']]) { await go(u); await see(t); } });
+  await step('delete account', async () => { await go('/delete-account'); await shot('delete'); await fill('Type DELETE to confirm', 'DELETE'); await btn('Delete my account').click(); await see('Join New You Tattoo'); });
+  await step('no sideways scroll at 320px', async () => { await p.setViewportSize({ width: 320, height: 640 }); for (const u of ['/', '/guide', '/community', '/article/studio', '/join', '/needles']) { await go(u); const w = await p.evaluate(() => document.documentElement.scrollWidth); if (w > 320) throw new Error(`${u} is ${w}px wide`); } });
+  console.log('console errors:', [...new Set(errors)].slice(0, 8)); await b.close(); server.close();
+})();

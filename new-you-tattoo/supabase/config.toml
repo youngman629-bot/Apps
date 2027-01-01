@@ -1,0 +1,24 @@
+project_id = "new-you-tattoo"
+
+[db]
+major_version = 17
+
+[auth]
+enabled = true
+site_url = "newyoutattoo://"
+minimum_password_length = 10
+
+[auth.email]
+enable_signup = true
+enable_confirmations = true
+otp_length = 6
+otp_expiry = 3600
+
+# The app confirms with a typed code, so the emails must contain {{ .Token }}, not a link.
+[auth.email.template.confirmation]
+subject = "Your New You Tattoo code"
+content_path = "./supabase/templates/confirmation.html"
+
+[auth.email.template.recovery]
+subject = "Reset your New You Tattoo password"
+content_path = "./supabase/templates/recovery.html"
